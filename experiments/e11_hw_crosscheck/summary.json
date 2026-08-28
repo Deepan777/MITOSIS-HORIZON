@@ -1,0 +1,14 @@
+{
+ "n_runs": 24,
+ "n_sequences_valid": 12,
+ "n_sequences_excluded": 0,
+ "measured_zeta_over_p_bar": 8.403981264637316,
+ "pooled_speedup": 1.0065228682866023,
+ "median_measured_speedup": 1.088652136736665,
+ "median_predicted_speedup": 1.0708919603204226,
+ "median_abs_rel_error": 0.06390072756390375,
+ "simulator_over_predicts": false,
+ "zeta_median_s": 10.765499999999975,
+ "zeta_max_s": 165.42200000000003,
+ "note": "Validates the makespan model on a SEQUENTIAL task list, which is not the branching workflow e6_ablations simulates. It supports the model, not the 2.54x headline directly."
+}

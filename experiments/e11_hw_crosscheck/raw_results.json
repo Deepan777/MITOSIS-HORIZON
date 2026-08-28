@@ -1,0 +1,1262 @@
+{
+  "node": "gke-mitosis-regional-6c8b616f-ds63",
+  "classes": [
+    "smol360m",
+    "qwen0.5b",
+    "qwen1.5b"
+  ],
+  "capacity": 2,
+  "sequences": 12,
+  "length": 5,
+  "switch_prob": 0.6,
+  "seed": 7,
+  "measured_delta": 0.088,
+  "verdict": {
+    "n_sequences_attempted": 12,
+    "n_sequences_valid": 12,
+    "n_sequences_excluded": 0,
+    "excluded_seq_indices": [],
+    "pooled_speedup": 1.0065228682866023,
+    "zeta_median_s": 10.765499999999975,
+    "zeta_p90_s": 94.84400000000005,
+    "zeta_max_s": 165.42200000000003,
+    "n_runs": 24,
+    "measured_zeta_s": 10.765499999999975,
+    "measured_p_bar_s": 1.280999999999949,
+    "measured_zeta_over_p_bar": 8.403981264637316,
+    "median_measured_speedup": 1.088652136736665,
+    "median_predicted_speedup": 1.0708919603204226,
+    "median_abs_rel_error": 0.06390072756390375,
+    "max_abs_rel_error": 0.312274268152009,
+    "simulator_over_predicts": false
+  },
+  "rows": [
+    {
+      "seq_index": 0,
+      "sequence": [
+        "qwen0.5b",
+        "qwen0.5b",
+        "smol360m",
+        "qwen0.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 27.718000000000075,
+        "waits_s": [
+          12.0150000000001,
+          0.0,
+          6.3279999999999745,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.296999999999798,
+          1.344000000000051,
+          0.9220000000000255,
+          1.25,
+          0.9059999999999491
+        ],
+        "zetas_s": [
+          12.17100000000005,
+          12.17100000000005,
+          6.375,
+          12.17100000000005,
+          6.375
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 23.547000000000025,
+        "waits_s": [
+          10.07899999999995,
+          0.0,
+          4.531000000000176,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.2650000000001,
+          1.2189999999998236,
+          0.9059999999999491,
+          1.219000000000051,
+          0.875
+        ],
+        "zetas_s": [
+          10.062999999999874,
+          10.062999999999874,
+          5.796999999999798,
+          10.062999999999874,
+          5.796999999999798
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.1771350915190915,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 27.935999999999694,
+        "sim_horizon_s": 26.654999999999745,
+        "sim_speedup": 1.0480585256049506
+      },
+      "speedup_abs_error": -0.12907656591414085,
+      "speedup_rel_error": -0.10965314588282955
+    },
+    {
+      "seq_index": 1,
+      "sequence": [
+        "qwen1.5b",
+        "smol360m",
+        "qwen0.5b",
+        "qwen1.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 61.687999999999874,
+        "waits_s": [
+          13.6099999999999,
+          4.5,
+          8.155999999999949,
+          15.4849999999999,
+          4.593999999999824
+        ],
+        "services_s": [
+          1.6869999999998981,
+          0.875,
+          1.2970000000000255,
+          1.7970000000000255,
+          0.9060000000001764
+        ],
+        "zetas_s": [
+          13.655999999999949,
+          4.5,
+          8.155999999999949,
+          15.468999999999824,
+          4.655999999999949
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 56.593000000000075,
+        "waits_s": [
+          13.734000000000151,
+          2.7029999999999745,
+          8.187000000000126,
+          11.905999999999949,
+          4.5
+        ],
+        "services_s": [
+          1.75,
+          0.9379999999998745,
+          1.3279999999999745,
+          1.8589999999999236,
+          0.9060000000001764
+        ],
+        "zetas_s": [
+          13.733999999999924,
+          4.4849999999999,
+          9.140999999999849,
+          13.25,
+          6.3900000000001
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.090028802148672,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 60.23249999999962,
+        "sim_horizon_s": 55.10849999999982,
+        "sim_speedup": 1.0929802117640621
+      },
+      "speedup_abs_error": 0.002951409615390199,
+      "speedup_rel_error": 0.0027076436967283443
+    },
+    {
+      "seq_index": 2,
+      "sequence": [
+        "smol360m",
+        "smol360m",
+        "qwen0.5b",
+        "qwen1.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 43.281000000000176,
+        "waits_s": [
+          4.5779999999999745,
+          0.0,
+          6.391000000000076,
+          13.593999999999824,
+          6.311999999999898
+        ],
+        "services_s": [
+          0.9069999999999254,
+          0.8430000000000746,
+          1.2970000000000255,
+          1.609000000000151,
+          0.8910000000000764
+        ],
+        "zetas_s": [
+          4.5470000000000255,
+          4.5470000000000255,
+          6.3599999999999,
+          13.625,
+          6.281999999999925
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 39.8599999999999,
+        "waits_s": [
+          4.5150000000001,
+          0.0,
+          6.2970000000000255,
+          13.764999999999873,
+          2.6709999999998217
+        ],
+        "services_s": [
+          0.875,
+          0.875,
+          1.2820000000001528,
+          1.7660000000000764,
+          0.875
+        ],
+        "zetas_s": [
+          4.5779999999999745,
+          4.5779999999999745,
+          7.218999999999824,
+          15.047000000000025,
+          4.483999999999924
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.0858253888610208,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 49.46699999999964,
+        "sim_horizon_s": 45.623999999999796,
+        "sim_speedup": 1.0842319831667513
+      },
+      "speedup_abs_error": -0.0015934056942694674,
+      "speedup_rel_error": -0.0014674603399547272
+    },
+    {
+      "seq_index": 3,
+      "sequence": [
+        "smol360m",
+        "qwen0.5b",
+        "smol360m",
+        "qwen1.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 39.358999999999924,
+        "waits_s": [
+          8.235000000000127,
+          4.563000000000102,
+          0.0,
+          15.469000000000051,
+          0.0
+        ],
+        "services_s": [
+          0.9220000000000255,
+          1.2970000000000255,
+          0.8899999999998727,
+          1.7179999999998472,
+          0.9850000000001273
+        ],
+        "zetas_s": [
+          8.172000000000025,
+          4.6720000000000255,
+          8.172000000000025,
+          15.452999999999975,
+          8.172000000000025
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 33.59400000000005,
+        "waits_s": [
+          4.469000000000051,
+          6.391000000000076,
+          0.0,
+          11.844000000000051,
+          0.0
+        ],
+        "services_s": [
+          0.8899999999998727,
+          1.2970000000000255,
+          0.9220000000000255,
+          1.7339999999999236,
+          0.8440000000000509
+        ],
+        "zetas_s": [
+          4.483999999999924,
+          7.311999999999898,
+          4.483999999999924,
+          12.844000000000051,
+          4.483999999999924
+        ],
+        "n_correct_predictions": 3,
+        "predictions": [
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.1716080252425989,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": -0.10071606492217633,
+      "speedup_rel_error": -0.08596395957711332
+    },
+    {
+      "seq_index": 4,
+      "sequence": [
+        "smol360m",
+        "qwen0.5b",
+        "smol360m",
+        "qwen0.5b",
+        "qwen1.5b"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 37.53099999999995,
+        "waits_s": [
+          6.3279999999999745,
+          6.313000000000102,
+          0.0,
+          0.0,
+          13.688000000000102
+        ],
+        "services_s": [
+          0.9070000000001528,
+          1.280999999999949,
+          0.8910000000000764,
+          1.2029999999999745,
+          1.6720000000000255
+        ],
+        "zetas_s": [
+          6.3279999999999745,
+          6.389999999999873,
+          6.3279999999999745,
+          6.389999999999873,
+          13.672000000000025
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 34.375,
+        "waits_s": [
+          4.532000000000153,
+          8.25,
+          0.0,
+          0.0,
+          10.155999999999949
+        ],
+        "services_s": [
+          0.8910000000000764,
+          1.3119999999998981,
+          0.8910000000000764,
+          1.280999999999949,
+          1.719000000000051
+        ],
+        "zetas_s": [
+          4.5470000000000255,
+          9.155999999999949,
+          4.5470000000000255,
+          9.155999999999949,
+          11.436999999999898
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.0918109090909076,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": -0.020918948770485057,
+      "speedup_rel_error": -0.019159864218524017
+    },
+    {
+      "seq_index": 5,
+      "sequence": [
+        "qwen0.5b",
+        "qwen1.5b",
+        "smol360m",
+        "smol360m",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 37.4380000000001,
+        "waits_s": [
+          6.2970000000000255,
+          13.733999999999924,
+          6.311999999999898,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.3279999999999745,
+          1.719000000000051,
+          0.9059999999999491,
+          0.9220000000000255,
+          0.875
+        ],
+        "zetas_s": [
+          6.358999999999924,
+          13.764999999999873,
+          6.344000000000051,
+          6.344000000000051,
+          6.344000000000051
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 33.42099999999982,
+        "waits_s": [
+          6.311999999999898,
+          11.75,
+          2.625,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.3130000000001019,
+          1.8119999999998981,
+          0.875,
+          0.875,
+          0.875
+        ],
+        "zetas_s": [
+          6.375,
+          13.125,
+          4.483999999999924,
+          4.483999999999924,
+          4.483999999999924
+        ],
+        "n_correct_predictions": 3,
+        "predictions": [
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": true,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.1201938900691273,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": -0.04930192974870473,
+      "speedup_rel_error": -0.0440119609522797
+    },
+    {
+      "seq_index": 6,
+      "sequence": [
+        "smol360m",
+        "qwen1.5b",
+        "qwen0.5b",
+        "qwen0.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 48.0630000000001,
+        "waits_s": [
+          10.061999999999898,
+          11.952999999999975,
+          6.436999999999898,
+          0.0,
+          6.485000000000127
+        ],
+        "services_s": [
+          0.9070000000001528,
+          1.6880000000001019,
+          1.280999999999949,
+          1.2660000000000764,
+          0.9220000000000255
+        ],
+        "zetas_s": [
+          10.094000000000051,
+          11.920999999999822,
+          6.407000000000153,
+          6.407000000000153,
+          6.5
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 52.03099999999995,
+        "waits_s": [
+          6.375,
+          17.561999999999898,
+          8.25,
+          0.0,
+          6.438000000000102
+        ],
+        "services_s": [
+          0.9380000000001019,
+          1.7350000000001273,
+          1.3279999999999745,
+          1.375,
+          0.9529999999999745
+        ],
+        "zetas_s": [
+          6.4220000000000255,
+          18.5,
+          8.233999999999924,
+          8.233999999999924,
+          7.844000000000051
+        ],
+        "n_correct_predictions": 3,
+        "predictions": [
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 0.9237377717130201,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 49.46699999999964,
+        "sim_horizon_s": 46.904999999999745,
+        "sim_speedup": 1.054621042532777
+      },
+      "speedup_abs_error": 0.13088327081975704,
+      "speedup_rel_error": 0.14168877232013727
+    },
+    {
+      "seq_index": 7,
+      "sequence": [
+        "smol360m",
+        "qwen0.5b",
+        "qwen0.5b",
+        "qwen1.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 56.90599999999995,
+        "waits_s": [
+          4.610000000000127,
+          17.422000000000025,
+          0.0,
+          15.547000000000025,
+          6.3279999999999745
+        ],
+        "services_s": [
+          0.9209999999998217,
+          1.2820000000001528,
+          1.2179999999998472,
+          1.6880000000001019,
+          0.8910000000000764
+        ],
+        "zetas_s": [
+          4.594000000000051,
+          17.46900000000005,
+          17.46900000000005,
+          15.561999999999898,
+          6.313000000000102
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 46.172000000000025,
+        "waits_s": [
+          4.5,
+          6.360000000000127,
+          0.0,
+          14.077999999999975,
+          8.172000000000025
+        ],
+        "services_s": [
+          0.8899999999998727,
+          1.25,
+          1.2029999999999745,
+          1.7029999999999745,
+          0.9369999999998981
+        ],
+        "zetas_s": [
+          4.5470000000000255,
+          7.3279999999999745,
+          7.3279999999999745,
+          15.266000000000076,
+          9.922000000000025
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.232478558433681,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 49.46699999999964,
+        "sim_horizon_s": 45.623999999999796,
+        "sim_speedup": 1.0842319831667513
+      },
+      "speedup_abs_error": -0.14824657526692975,
+      "speedup_rel_error": -0.12028328951647788
+    },
+    {
+      "seq_index": 8,
+      "sequence": [
+        "qwen1.5b",
+        "qwen0.5b",
+        "qwen1.5b",
+        "qwen0.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 169.01600000000008,
+        "waits_s": [
+          84.54599999999982,
+          22.860000000000127,
+          0.0,
+          0.0,
+          49.452999999999975
+        ],
+        "services_s": [
+          1.6720000000000255,
+          1.3279999999999745,
+          1.625,
+          1.1720000000000255,
+          0.9220000000000255
+        ],
+        "zetas_s": [
+          84.625,
+          22.922000000000025,
+          84.625,
+          22.922000000000025,
+          49.48500000000013
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 164.1869999999999,
+        "waits_s": [
+          80.64100000000008,
+          35.625,
+          0.0,
+          0.0,
+          35.76499999999987
+        ],
+        "services_s": [
+          1.7959999999998217,
+          1.2820000000001528,
+          1.655999999999949,
+          1.219000000000051,
+          0.9220000000000255
+        ],
+        "zetas_s": [
+          80.67200000000003,
+          37.483999999999924,
+          80.67200000000003,
+          37.483999999999924,
+          36.983999999999924
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.0294115855701131,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": 0.04148037475030941,
+      "speedup_rel_error": 0.04029522819809394
+    },
+    {
+      "seq_index": 9,
+      "sequence": [
+        "qwen0.5b",
+        "smol360m",
+        "qwen1.5b",
+        "qwen1.5b",
+        "qwen1.5b"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 175.78200000000015,
+        "waits_s": [
+          32.01499999999987,
+          19.03099999999995,
+          112.25,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.2970000000000255,
+          0.875,
+          1.75,
+          1.655999999999949,
+          1.625
+        ],
+        "zetas_s": [
+          32.0630000000001,
+          19.110000000000127,
+          112.3130000000001,
+          112.3130000000001,
+          112.3130000000001
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 161.67200000000003,
+        "waits_s": [
+          28.172000000000025,
+          19.061999999999898,
+          101.71799999999985,
+          0.0,
+          0.0
+        ],
+        "services_s": [
+          1.3130000000001019,
+          0.9070000000001528,
+          1.75,
+          1.6570000000001528,
+          1.6709999999998217
+        ],
+        "zetas_s": [
+          28.186999999999898,
+          20.375,
+          102.76600000000008,
+          102.76600000000008,
+          102.76600000000008
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": true,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 1.0872754713246582,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": -0.01638351100423563,
+      "speedup_rel_error": -0.015068408546249221
+    },
+    {
+      "seq_index": 10,
+      "sequence": [
+        "qwen0.5b",
+        "qwen1.5b",
+        "qwen1.5b",
+        "qwen0.5b",
+        "smol360m"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 167.38999999999987,
+        "waits_s": [
+          33.6869999999999,
+          94.82799999999997,
+          0.0,
+          0.0,
+          26.577999999999975
+        ],
+        "services_s": [
+          1.3130000000001019,
+          1.780999999999949,
+          1.625,
+          1.25,
+          0.9220000000000255
+        ],
+        "zetas_s": [
+          33.76499999999987,
+          94.84400000000005,
+          94.84400000000005,
+          33.76499999999987,
+          26.686999999999898
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 169.40599999999995,
+        "waits_s": [
+          32.108999999999924,
+          100.25,
+          0.0,
+          0.0,
+          24.766000000000076
+        ],
+        "services_s": [
+          1.3279999999999745,
+          1.7970000000000255,
+          1.6399999999998727,
+          1.219000000000051,
+          0.9529999999999745
+        ],
+        "zetas_s": [
+          32.11000000000013,
+          101.65700000000015,
+          101.65700000000015,
+          32.11000000000013,
+          26.03099999999995
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 0.9880995950556646,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 38.70149999999967,
+        "sim_horizon_s": 36.13949999999977,
+        "sim_speedup": 1.0708919603204226
+      },
+      "speedup_abs_error": 0.08279236526475797,
+      "speedup_rel_error": 0.08378949417552779
+    },
+    {
+      "seq_index": 11,
+      "sequence": [
+        "qwen0.5b",
+        "qwen1.5b",
+        "smol360m",
+        "qwen1.5b",
+        "qwen0.5b"
+      ],
+      "reactive": {
+        "policy": "reactive_lru",
+        "makespan_s": 201.625,
+        "waits_s": [
+          28.422000000000025,
+          95.01600000000008,
+          31.967999999999847,
+          0.0,
+          32.15599999999995
+        ],
+        "services_s": [
+          1.3429999999998472,
+          1.75,
+          0.9850000000001273,
+          1.625,
+          1.280999999999949
+        ],
+        "zetas_s": [
+          28.46900000000005,
+          95.01600000000008,
+          32.03099999999995,
+          95.01600000000008,
+          32.202999999999975
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "horizon": {
+        "policy": "horizon_anticipatory",
+        "makespan_s": 244.03200000000015,
+        "waits_s": [
+          34.71799999999985,
+          164.07799999999997,
+          2.655999999999949,
+          0.0,
+          28.342999999999847
+        ],
+        "services_s": [
+          1.2970000000000255,
+          1.8589999999999236,
+          0.9380000000001019,
+          1.6410000000000764,
+          1.3130000000001019
+        ],
+        "zetas_s": [
+          34.8130000000001,
+          165.42200000000003,
+          4.610000000000127,
+          165.42200000000003,
+          30.0
+        ],
+        "n_correct_predictions": 4,
+        "predictions": [
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "smol360m",
+            "truth": "smol360m",
+            "already_resident": false,
+            "placed": true
+          },
+          {
+            "predicted": "qwen1.5b",
+            "truth": "qwen1.5b",
+            "already_resident": true,
+            "placed": true
+          },
+          {
+            "predicted": "qwen0.5b",
+            "truth": "qwen0.5b",
+            "already_resident": false,
+            "placed": true
+          }
+        ],
+        "n_service_failures": 0,
+        "valid": true
+      },
+      "measured_speedup": 0.8262236100183578,
+      "valid": true,
+      "n_service_failures": 0,
+      "controller_errors": 0,
+      "sim": {
+        "sim_reactive_s": 49.46699999999964,
+        "sim_horizon_s": 45.623999999999796,
+        "sim_speedup": 1.0842319831667513
+      },
+      "speedup_abs_error": 0.25800837314839353,
+      "speedup_rel_error": 0.312274268152009
+    }
+  ],
+  "node_preempted_mid_run": false,
+  "exclusion_rule": "a sequence is excluded from every statistic if any completion in either arm failed; its elapsed time measures failed requests, not scheduling",
+  "note": "zeta here is PROVISIONING-path (Pod create -> Ready), the same quantity as e9_m3_controller and NOT M0's in-process model-load zeta. p_bar is inflated by the API-server proxy hop, which deflates zeta/p_bar and makes the comparison conservative."
+}

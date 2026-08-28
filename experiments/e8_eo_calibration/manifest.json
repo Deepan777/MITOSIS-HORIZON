@@ -1,0 +1,35 @@
+{
+  "experiment": "e8_eo_calibration",
+  "git_sha": "d3fc193af70ca05c6f5ebd33e1139a6502acc3dd",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "seed": 0,
+    "deltas": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "n_source_dbs": 9,
+    "source_dbs": [
+      "runs/m0-gpu-7b/m0-gpu-045313-pxqzn/m0_real.db",
+      "runs/m0-gpu/m0-gpu-041654-m47jj/m0_real.db",
+      "runs/m0-regional/regional/m0-regional-105828-mbnmm/m0_real.db",
+      "runs/m0-edge-v6/edge/m0_real.db",
+      "runs/m0-edge-final/m0-edge-030718-4rnxg/m0_real.db",
+      "runs/m0-edge-final/m0-edge-030718-px2t9/m0_real.db",
+      "runs/m0-edge-final/m0-edge-030718-brwxx/m0_real.db",
+      "runs/m0-edge-final/m0-edge-030718-gmdqn/m0_real.db",
+      "runs/m0-edge-final/m0-edge-030718-ffds6/m0_real.db"
+    ]
+  },
+  "extra": {
+    "n_expansions": 3130,
+    "n_workflows": 213,
+    "n_train": 1617,
+    "n_calib": 795,
+    "n_test": 718
+  }
+}

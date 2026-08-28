@@ -1,0 +1,39 @@
+{
+ "n_expansions": 3130,
+ "n_workflows": 213,
+ "n_train": 1617,
+ "n_calib": 795,
+ "n_test": 718,
+ "points": [
+  {
+   "target_delta": 0.05,
+   "empirical_delta": 0.0432,
+   "empirical_epsilon": 0.2213,
+   "mean_set_size": 2.639,
+   "valid": true
+  },
+  {
+   "target_delta": 0.1,
+   "empirical_delta": 0.0877,
+   "empirical_epsilon": 0.1878,
+   "mean_set_size": 2.345,
+   "valid": true
+  },
+  {
+   "target_delta": 0.2,
+   "empirical_delta": 0.1811,
+   "empirical_epsilon": 0.0952,
+   "mean_set_size": 1.603,
+   "valid": true
+  },
+  {
+   "target_delta": 0.3,
+   "empirical_delta": 0.2549,
+   "empirical_epsilon": 0.015,
+   "mean_set_size": 1.162,
+   "valid": true
+  }
+ ],
+ "all_operating_points_valid": true,
+ "note": "Split at the WORKFLOW level, so siblings never straddle train/calibration/test. Data source is summary.json, which is this experiment's raw artefact."
+}

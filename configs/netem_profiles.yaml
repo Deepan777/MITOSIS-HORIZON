@@ -1,0 +1,48 @@
+# Inter-tier link emulation contract (M5 / VDE).
+#
+# THESE ARE EMULATED, NOT MEASURED. Say so wherever they appear.
+#
+# CLAUDE.md golden rule 1 pins this project to ONE zonal cluster in
+# us-central1-a, where real node-to-node latency is ~0.1ms. A genuine
+# edge-regional-cloud continuum has latencies three orders of magnitude
+# larger, so the tier separation this project needs does not physically
+# exist in its own infrastructure and cannot be created without violating
+# the single-zone rule.
+#
+# THREATS_TO_VALIDITY #6 already commits to the resolution: emulate the WAN
+# with `tc netem` and state it plainly. This file is that emulation's
+# contract -- every latency the simulator or a netem rule applies comes from
+# here, so there is exactly one place to check what was assumed.
+#
+# Values are representative of public-cloud measurements for these distance
+# classes. They are ASSUMPTIONS chosen before any result was computed, not
+# fitted to make anything work, and no result in this project should depend
+# on their precise values -- only on the ordering edge > regional > cloud
+# being large relative to intra-tier latency.
+version: 1
+source: emulated            # never "measured" -- see header
+applied_with: tc netem      # the mechanism that realises these on real nodes
+
+links:
+  - a: edge
+    b: regional
+    latency_ms: 25.0
+    bandwidth_mbps: 200.0
+    note: metro-to-region hop
+
+  - a: regional
+    b: cloud
+    latency_ms: 40.0
+    bandwidth_mbps: 1000.0
+    note: region-to-region backbone
+
+  - a: edge
+    b: cloud
+    latency_ms: 65.0
+    bandwidth_mbps: 150.0
+    note: edge to distant region; roughly additive with the two hops above
+
+intra_tier:
+  latency_ms: 0.1
+  bandwidth_mbps: 10000.0
+  note: same-zone, and the ONE figure here that matches this cluster's reality

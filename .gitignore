@@ -1,0 +1,26 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials -- never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+kubeconfig*
+*service_account*
+*credentials*
+
+# Model weights are not redistributed
+*.gguf
+*.bin
+*.safetensors
+
+# Local build output
+*.log

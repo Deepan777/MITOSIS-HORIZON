@@ -1,0 +1,72 @@
+{
+ "git_sha": "cd812faf9146b025d96b685e723600112a2812fc-dirty",
+ "config_sha": "2c093ed543af58275116803047d93f7e7f584bab0d3283c60a8c8b632eab3351",
+ "config": {
+  "n_tasks": 40,
+  "seed": 0,
+  "temperature": 0.7,
+  "max_depth": 2,
+  "max_plan_width": 12,
+  "max_tokens": 1024,
+  "max_plan_tokens": 1024,
+  "max_followup_width": 2,
+  "max_expand_depth": 1,
+  "tier": "cloud-gpu",
+  "machine_type": "n1-standard-4-nvidia-tesla-t4",
+  "families": []
+ },
+ "models": {
+  "qwen2.5-1.5b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8081",
+   "escalates_to": "qwen2.5-7b-instruct-q4_k_m",
+   "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "qwen2.5-7b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8082",
+   "escalates_to": null,
+   "sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+  }
+ },
+ "model_setup_seconds_health": {
+  "qwen2.5-1.5b-instruct-q4_k_m": 0.002766698999948858,
+  "qwen2.5-7b-instruct-q4_k_m": 0.0010627379997458775
+ },
+ "tasks_file": "/work/m0_tasks.jsonl",
+ "tasks_file_sha256": "7763d32a3a280e7a13c2506a02d385c474a181dac9ab79726230da5e9373e378",
+ "n_tasks_attempted": 40,
+ "n_tasks_failed": 0,
+ "failures": [],
+ "n_nodes": 484,
+ "max_plan_width": 12,
+ "n_plans": 64,
+ "n_plans_at_max_plan_width": 2,
+ "max_plan_tokens": 1024,
+ "max_followup_width": 2,
+ "max_expand_depth": 1,
+ "n_worker_expansions": 224,
+ "n_followups_at_ceiling": 21,
+ "n_expansions_blocked_by_depth": 3,
+ "followup_width_histogram": {
+  "0": 197,
+  "1": 6,
+  "2": 21
+ },
+ "plan_width_histogram": {
+  "1": 25,
+  "2": 12,
+  "3": 13,
+  "4": 4,
+  "5": 3,
+  "6": 3,
+  "7": 1,
+  "11": 1,
+  "12": 2
+ },
+ "ctx_embedding_method": "hashed-char-trigram-l2norm-v1",
+ "hostname": "m0-gpu-041654-m47jj",
+ "platform": "Linux-6.12.85+-x86_64-with-glibc2.35",
+ "cpu_count": 4,
+ "started_utc": "2026-08-26T04:23:08Z",
+ "finished_utc": "2026-08-26T04:30:16Z",
+ "is_synthetic": false
+}

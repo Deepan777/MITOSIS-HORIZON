@@ -1,0 +1,22 @@
+{
+  "experiment": "e11_hw_crosscheck",
+  "git_sha": "eee1b38f670b2d43c9af03e425a3fd039c8e9507",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "node": "gke-mitosis-regional-6c8b616f-ds63",
+    "sequences": 12,
+    "length": 5,
+    "capacity": 2,
+    "switch_prob": 0.6,
+    "seed": 7,
+    "measured_delta": 0.088,
+    "classes": [
+      "smol360m",
+      "qwen0.5b",
+      "qwen1.5b"
+    ]
+  },
+  "extra": {}
+}

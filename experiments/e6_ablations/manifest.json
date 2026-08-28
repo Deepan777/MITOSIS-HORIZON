@@ -1,0 +1,40 @@
+{
+  "experiment": "e6_ablations",
+  "git_sha": "491bc589109232e3500b9a75f814d23bdb959232",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "regimes": [
+      "gpu_7b",
+      "gpu_1p5b",
+      "regional_1p5b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "schedulers": [
+      "horizon",
+      "structure_oblivious_lru",
+      "lru",
+      "fifo",
+      "lfu",
+      "random_placement_lru",
+      "belady_oracle",
+      "prewarm_all_oracle"
+    ],
+    "eo_epsilon": 0.188,
+    "eo_delta": 0.1,
+    "k": 3
+  },
+  "extra": {}
+}

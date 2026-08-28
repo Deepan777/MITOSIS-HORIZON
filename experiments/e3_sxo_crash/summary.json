@@ -1,0 +1,28 @@
+{
+ "n_injections": 1920,
+ "n_crashed": 1600,
+ "duplicate_rate_by_crash_point": {
+  "null": 0.0,
+  "before_token": 0.0,
+  "after_token": 0.0,
+  "after_exec": 0.0,
+  "after_record": 0.0,
+  "after_effect": 0.0
+ },
+ "total_duplicates": 0,
+ "sigma": 0.05,
+ "sigma_violation_rate_by_noise": {
+  "0.0": 0.0,
+  "0.02": 0.0,
+  "0.1": 0.025,
+  "0.3": 0.6
+ },
+ "sigma_violation_denominator": "runs with n_execution_attempts >= 2",
+ "n_retried_by_noise": {
+  "0.0": 160,
+  "0.02": 160,
+  "0.1": 160,
+  "0.3": 160
+ },
+ "control_is_non_vacuous": true
+}

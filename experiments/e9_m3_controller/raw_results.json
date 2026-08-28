@@ -1,0 +1,366 @@
+{
+  "node": "gke-mitosis-edge-af424682-2t8l",
+  "gamma": 0.5,
+  "capacity_slots": 4,
+  "repeats": 3,
+  "lags_s": [
+    0,
+    10,
+    20,
+    30,
+    45,
+    60,
+    90,
+    120
+  ],
+  "image": "us-central1-docker.pkg.dev/${GCP_PROJECT}/mitosis/m0-runner:m0-v8",
+  "invariants": {
+    "first_create": "created",
+    "reissued_create": "already-exists",
+    "idempotent": true,
+    "orphans_deleted": 1,
+    "orphan_reconciled": true,
+    "cleaned_up": true
+  },
+  "per_model": {
+    "qwen0.5b": {
+      "n": 3,
+      "zeta_pod_median_s": 8.29699999999957,
+      "zeta_pod_min_s": 8.108999999999469,
+      "zeta_pod_max_s": 11.780999999999949,
+      "p_warm_median_s": 1.4529999999995198
+    },
+    "qwen1.5b": {
+      "n": 3,
+      "zeta_pod_median_s": 15.610000000000582,
+      "zeta_pod_min_s": 15.516000000000531,
+      "zeta_pod_max_s": 37.32899999999972,
+      "p_warm_median_s": 2.061999999999898
+    },
+    "smol360m": {
+      "n": 3,
+      "zeta_pod_median_s": 8.155999999999949,
+      "zeta_pod_min_s": 4.532000000000153,
+      "zeta_pod_max_s": 8.20300000000043,
+      "p_warm_median_s": 0.9380000000001019
+    }
+  },
+  "trials": [
+    {
+      "model_class": "qwen0.5b",
+      "trial": 0,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 11.780999999999949,
+      "p_warm_s": 1.4529999999995198,
+      "zeta_over_p_warm": 8.108052305577317,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "trial": 1,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 8.108999999999469,
+      "p_warm_s": 1.469000000000051,
+      "zeta_over_p_warm": 5.520081688222728,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "trial": 2,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 8.29699999999957,
+      "p_warm_s": 1.4369999999998981,
+      "zeta_over_p_warm": 5.77383437717478,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "trial": 100,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 15.516000000000531,
+      "p_warm_s": 2.0780000000004293,
+      "zeta_over_p_warm": 7.466794995186394,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "trial": 101,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 15.610000000000582,
+      "p_warm_s": 2.030999999999949,
+      "zeta_over_p_warm": 7.6858690300349455,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "trial": 102,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 37.32899999999972,
+      "p_warm_s": 2.061999999999898,
+      "zeta_over_p_warm": 18.10329776915692,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "smol360m",
+      "trial": 200,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 8.155999999999949,
+      "p_warm_s": 0.9220000000004802,
+      "zeta_over_p_warm": 8.845986984810956,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "smol360m",
+      "trial": 201,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 8.20300000000043,
+      "p_warm_s": 0.9380000000001019,
+      "zeta_over_p_warm": 8.745202558634903,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    },
+    {
+      "model_class": "smol360m",
+      "trial": 202,
+      "node": "gke-mitosis-edge-af424682-2t8l",
+      "create_action": "created",
+      "zeta_pod_s": 4.532000000000153,
+      "p_warm_s": 0.9539999999997235,
+      "zeta_over_p_warm": 4.750524109016212,
+      "diagnostic": "Ready",
+      "measurement": "measured"
+    }
+  ],
+  "lag_sweep": [
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 0,
+      "anticipatory_wait_s": 8.29699999999957,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": 1.0,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 10,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 20,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 30,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 45,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 60,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 90,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen0.5b",
+      "lag_s": 120,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.29699999999957,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 0,
+      "anticipatory_wait_s": 15.610000000000582,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": 1.0,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 10,
+      "anticipatory_wait_s": 5.610000000000582,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": 2.782531194295715,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 20,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 30,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 45,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 60,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 90,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "qwen1.5b",
+      "lag_s": 120,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 15.610000000000582,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 0,
+      "anticipatory_wait_s": 8.155999999999949,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": 1.0,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 10,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 20,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 30,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 45,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 60,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 90,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    },
+    {
+      "model_class": "smol360m",
+      "lag_s": 120,
+      "anticipatory_wait_s": 0.0,
+      "reactive_wait_s": 8.155999999999949,
+      "speedup": null,
+      "measurement": "derived"
+    }
+  ],
+  "stats": {
+    "controller": {
+      "n_created": 10,
+      "n_deleted": 11,
+      "n_create_skipped": 1,
+      "n_backend_errors": 0,
+      "n_records": 0,
+      "n_ready": 0,
+      "mean_warmup_s": null
+    },
+    "broker": {
+      "gamma": 0.5,
+      "capacity_slots": 4,
+      "budget_slots": 2,
+      "held_slots": 0,
+      "n_opened": 9,
+      "n_promoted": 9,
+      "n_released_expired": 0,
+      "n_refused_capacity": 0,
+      "promotion_rate": 1.0
+    }
+  },
+  "note": "zeta_pod is PROVISIONING-path zeta (pod create -> Ready) and is not comparable to M0's in-process model-load zeta. p_warm is inflated by the API-server proxy hop, which deflates zeta/p."
+}

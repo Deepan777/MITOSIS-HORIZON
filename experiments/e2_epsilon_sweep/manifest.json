@@ -1,0 +1,45 @@
+{
+  "experiment": "e2_epsilon_sweep",
+  "git_sha": "d3fc193af70ca05c6f5ebd33e1139a6502acc3dd",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "epsilons": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "deltas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "fixed_ratio": 1.0,
+    "k": 3,
+    "gamma": 0.5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "p_bar": 40.30933745583039,
+    "zeta": 40.30933745583039
+  },
+  "extra": {}
+}

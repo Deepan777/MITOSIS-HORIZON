@@ -1,0 +1,5 @@
+{
+ "700 * 5 cents": "3500 cents",
+ "UPSERT_OK 700 * 5 cents": "",
+ "final_answer": "] [note_upsert] UPSERT_OK 700 * 5 cents"
+}

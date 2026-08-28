@@ -1,0 +1,140 @@
+{
+ "note": "Paired analysis of the committed raw_results.json. No experiment was run. Supersedes significance.py, which used an independent-samples test on a paired design.",
+ "design": "Within a regime, all schedulers are evaluated on the same sampled workflow under the same seed; observations are paired by seed.",
+ "paired_quantity": "log(T_belady / T_horizon) per seed",
+ "test": "PRIMARY: exact two-sided sign test (binomial, p=1/2). Matched to a deterministic paired comparison over independently sampled workflows; assumes only independence across workflows.",
+ "secondary_tests": "exact sign-flip permutation (full 2^n enumeration) and Wilcoxon signed-rank. Both additionally require the paired log ratios to be symmetric about zero under H0, which the design does not supply.",
+ "effect_size": "matched-pairs rank-biserial correlation",
+ "ci_method": "percentile bootstrap over paired units, 10000 resamples",
+ "multiplicity_correction": "Holm-Bonferroni step-down across the three regimes, alpha=0.05. Both the raw exact p and the Holm-ADJUSTED p are reported; they are different quantities.",
+ "validity_assumption": "H0: P(d>0)=1/2 with d independent across workflows. No randomisation-test justification is available because scheduler assignment is deterministic given the workflow; the sharp null is degenerate for the same reason. Switching from the sign-flip test to the sign test does not alter any decision: 9/9 coincides at the n=9 floor and 7/9 is non-significant under both.",
+ "superseded": {
+  "file": "significance.py",
+  "reason": "Mann-Whitney U assumes independent samples; the design is paired by seed. Cliff's delta is likewise an independent-samples effect size and is not reported here."
+ },
+ "results": [
+  {
+   "regime": "gpu_7b",
+   "zeta_over_p_bar": 9.69,
+   "n_pairs": 9,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "horizon_speedup_median": 2.4364738583784518,
+   "horizon_speedup_ci95": [
+    2.0991733605072818,
+    4.237993135454379
+   ],
+   "belady_speedup_median": 1.1445924442760695,
+   "belady_speedup_ci95": [
+    1.0,
+    1.3742686495831584
+   ],
+   "horizon_over_belady_median": 2.1286824586016464,
+   "horizon_over_belady_ci95": [
+    1.527483990225638,
+    3.702814042045572
+   ],
+   "n_pairs_favouring_horizon": 9,
+   "mean_log_ratio": 0.9057647899189433,
+   "p_exact_sign_test": 0.00390625,
+   "n_nonzero_pairs": 9,
+   "p_exact_sign_flip": 0.00390625,
+   "n_permutations": 512,
+   "p_wilcoxon_signed_rank": 0.00390625,
+   "rank_biserial_paired": 1.0,
+   "p_holm_adjusted": 0.01171875,
+   "significant_holm_bonferroni_a05": true
+  },
+  {
+   "regime": "gpu_1p5b",
+   "zeta_over_p_bar": 1.13,
+   "n_pairs": 9,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "horizon_speedup_median": 1.5335239961323135,
+   "horizon_speedup_ci95": [
+    1.251889517239346,
+    1.8824027607029152
+   ],
+   "belady_speedup_median": 1.0768253055709636,
+   "belady_speedup_ci95": [
+    1.0,
+    1.1324185642757554
+   ],
+   "horizon_over_belady_median": 1.5335239961323135,
+   "horizon_over_belady_ci95": [
+    1.1248911772027743,
+    1.7059222085623322
+   ],
+   "n_pairs_favouring_horizon": 9,
+   "mean_log_ratio": 0.3590045237964902,
+   "p_exact_sign_test": 0.00390625,
+   "n_nonzero_pairs": 9,
+   "p_exact_sign_flip": 0.00390625,
+   "n_permutations": 512,
+   "p_wilcoxon_signed_rank": 0.00390625,
+   "rank_biserial_paired": 1.0,
+   "p_holm_adjusted": 0.01171875,
+   "significant_holm_bonferroni_a05": true
+  },
+  {
+   "regime": "regional_1p5b",
+   "zeta_over_p_bar": 0.25,
+   "n_pairs": 9,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "horizon_speedup_median": 1.1317180948545287,
+   "horizon_speedup_ci95": [
+    0.8765707359325884,
+    1.2263274272395248
+   ],
+   "belady_speedup_median": 1.0,
+   "belady_speedup_ci95": [
+    1.0,
+    1.047839564208539
+   ],
+   "horizon_over_belady_median": 1.0688835144106306,
+   "horizon_over_belady_ci95": [
+    0.89082483456377,
+    1.1810619417916197
+   ],
+   "n_pairs_favouring_horizon": 7,
+   "mean_log_ratio": 0.05627072540345711,
+   "p_exact_sign_test": 0.1796875,
+   "n_nonzero_pairs": 9,
+   "p_exact_sign_flip": 0.2265625,
+   "n_permutations": 512,
+   "p_wilcoxon_signed_rank": 0.25,
+   "rank_biserial_paired": 0.4666666666666667,
+   "p_holm_adjusted": 0.1796875,
+   "significant_holm_bonferroni_a05": false
+  }
+ ]
+}

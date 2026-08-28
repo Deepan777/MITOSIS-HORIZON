@@ -1,0 +1,109 @@
+{
+  "measured_ratio": 9.69,
+  "gammas": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "deltas": [
+    0.0,
+    0.088,
+    0.2,
+    0.4
+  ],
+  "measured_delta": 0.088,
+  "measured_epsilon": 0.188,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "oblivious_baseline": 2635.484879681979,
+  "p_bar": 40.30933745583039,
+  "zeta": 390.59747994699643,
+  "best_gamma": 0.5,
+  "gamma_optimum_is_interior": true,
+  "rows": [
+    {
+      "sweep": "gamma",
+      "gamma": 0.1,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 1389.0424398409893,
+      "speedup_vs_oblivious": 1.8973393498212163
+    },
+    {
+      "sweep": "gamma",
+      "gamma": 0.25,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 1038.1949598939927,
+      "speedup_vs_oblivious": 2.538525981623992
+    },
+    {
+      "sweep": "gamma",
+      "gamma": 0.5,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 686.5474799469964,
+      "speedup_vs_oblivious": 3.838751079365183
+    },
+    {
+      "sweep": "gamma",
+      "gamma": 0.75,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 979.7449598939929,
+      "speedup_vs_oblivious": 2.689970336736547
+    },
+    {
+      "sweep": "gamma",
+      "gamma": 1.0,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 929.8949598939929,
+      "speedup_vs_oblivious": 2.8341748190380787
+    },
+    {
+      "sweep": "delta",
+      "gamma": 0.5,
+      "delta": 0.0,
+      "epsilon": 0.188,
+      "median_makespan": 755.7474799469966,
+      "speedup_vs_oblivious": 3.4872559282193243
+    },
+    {
+      "sweep": "delta",
+      "gamma": 0.5,
+      "delta": 0.088,
+      "epsilon": 0.188,
+      "median_makespan": 686.5474799469964,
+      "speedup_vs_oblivious": 3.838751079365183
+    },
+    {
+      "sweep": "delta",
+      "gamma": 0.5,
+      "delta": 0.2,
+      "epsilon": 0.188,
+      "median_makespan": 1077.1449598939928,
+      "speedup_vs_oblivious": 2.446731849296635
+    },
+    {
+      "sweep": "delta",
+      "gamma": 0.5,
+      "delta": 0.4,
+      "epsilon": 0.188,
+      "median_makespan": 1386.7424398409892,
+      "speedup_vs_oblivious": 1.9004862070740236
+    }
+  ]
+}

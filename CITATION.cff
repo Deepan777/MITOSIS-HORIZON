@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+title: "MITOSIS: Bounded Anticipatory Model Reservation for Runtime-Expanding Agentic Workflows on a Cloud Substrate"
+abstract: >-
+  Research implementation of MITOSIS and HORIZON: anticipatory model
+  reservation for agentic workflows whose structure is generated at runtime.
+authors:
+  - family-names: Deepanramkumar
+    given-names: P.
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology"
+  - family-names: Helen Sharmila
+    given-names: A.
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology"
+    email: helensharmila.a@vit.ac.in
+license: MIT
+repository-code: "https://github.com/Deepan777/MITOSIS-HORIZON"
+keywords:
+  - anticipatory scheduling
+  - agentic workflows
+  - model residency
+  - conformal prediction
+  - Kubernetes
+preferred-citation:
+  type: article
+  title: "Bounded Anticipatory Model Reservation for Runtime-Expanding Agentic Workflows on a Cloud Substrate"
+  authors:
+    - family-names: Deepanramkumar
+      given-names: P.
+    - family-names: Helen Sharmila
+      given-names: A.
+  journal: "Future Generation Computer Systems"
+  year: 2026
+  status: submitted

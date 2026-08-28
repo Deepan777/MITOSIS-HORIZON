@@ -1,0 +1,41 @@
+{
+ "regimes": [
+  {
+   "name": "gpu_7b",
+   "ratio": 9.69,
+   "provenance": "7B on NVIDIA T4: zeta=45.27s p_bar=4.67s (m0-gpu-045313)"
+  },
+  {
+   "name": "gpu_1p5b",
+   "ratio": 1.13,
+   "provenance": "1.5B on NVIDIA T4: zeta=2.77s p_bar=2.45s (m0-gpu-041654)"
+  },
+  {
+   "name": "regional_1p5b",
+   "ratio": 0.25,
+   "provenance": "1.5B on e2-standard-4: zeta=2.51s p_bar=10.12s (m0-regional-105828)"
+  }
+ ],
+ "speedup_vs_oblivious": {
+  "horizon": {
+   "gpu_7b": 2.5385,
+   "gpu_1p5b": 1.6529,
+   "regional_1p5b": 1.0589
+  },
+  "belady_oracle": {
+   "gpu_7b": 1.1369,
+   "gpu_1p5b": 1.0806,
+   "regional_1p5b": 1.0286
+  },
+  "lfu": {
+   "gpu_7b": 1.0,
+   "gpu_1p5b": 1.0806,
+   "regional_1p5b": 1.0286
+  },
+  "structure_oblivious_lru": {
+   "gpu_7b": 1.0,
+   "gpu_1p5b": 1.0,
+   "regional_1p5b": 1.0
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "node": "gke-mitosis-edge-af424682-2t8l",
+  "target": "34.118.227.69:5432",
+  "samples_per_point": 15,
+  "device": "eth0",
+  "tc_version": "tc utility, iproute2-6.15.0, libbpf 1.5.0",
+  "latency_source": "emulated (configs/netem_profiles.yaml)",
+  "baseline_before_ms": 0.068,
+  "baseline_after_ms": 0.076,
+  "links": [
+    {
+      "link": "edge-regional",
+      "configured_latency_ms": 25.0,
+      "configured_bandwidth_mbps": 200.0,
+      "add_rc": 0,
+      "add_msg": "",
+      "qdisc_after_add": "qdisc netem 8001: root refcnt 3 limit 1000 delay 25ms rate 200Mbit seed 625224610263962731",
+      "del_rc": 0,
+      "measured": {
+        "n_ok": 15,
+        "median_ms": 25.186,
+        "min_ms": 25.15,
+        "max_ms": 25.257
+      },
+      "baseline_before_ms": 0.068,
+      "expected_median_ms": 25.068,
+      "error_ms": 0.11799999999999855,
+      "qdisc_confirmed": true
+    },
+    {
+      "link": "regional-cloud",
+      "configured_latency_ms": 40.0,
+      "configured_bandwidth_mbps": 1000.0,
+      "add_rc": 0,
+      "add_msg": "",
+      "qdisc_after_add": "qdisc netem 8002: root refcnt 3 limit 1000 delay 40ms rate 1Gbit seed 5102032559325300209",
+      "del_rc": 0,
+      "measured": {
+        "n_ok": 15,
+        "median_ms": 40.211,
+        "min_ms": 40.181,
+        "max_ms": 40.74
+      },
+      "baseline_before_ms": 0.068,
+      "expected_median_ms": 40.068,
+      "error_ms": 0.14300000000000068,
+      "qdisc_confirmed": true
+    },
+    {
+      "link": "edge-cloud",
+      "configured_latency_ms": 65.0,
+      "configured_bandwidth_mbps": 150.0,
+      "add_rc": 0,
+      "add_msg": "",
+      "qdisc_after_add": "qdisc netem 8003: root refcnt 3 limit 1000 delay 65ms rate 150Mbit seed 7340812309472304834",
+      "del_rc": 0,
+      "measured": {
+        "n_ok": 15,
+        "median_ms": 65.203,
+        "min_ms": 65.175,
+        "max_ms": 65.322
+      },
+      "baseline_before_ms": 0.068,
+      "expected_median_ms": 65.068,
+      "error_ms": 0.13500000000000512,
+      "qdisc_confirmed": true
+    }
+  ],
+  "calibration": {
+    "n_links": 3,
+    "worst_abs_error_ms": 0.14,
+    "worst_rel_error": 0.0047,
+    "all_qdiscs_confirmed": true
+  },
+  "note": "netem delay is applied to root egress, so a TCP connect gains ONE delay interval (the SYN), not two. Expected = baseline + delay."
+}

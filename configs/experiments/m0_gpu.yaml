@@ -1,0 +1,55 @@
+# M0 GPU validation session (docs/cost_model.md sec 7, CLAUDE.md golden rule 3).
+#
+# PURPOSE, precisely: the 2026-08-25 edge run measured zeta/p_bar <= 0.96 and
+# FAILED the gate's second conjunct. The diagnosis was that p_bar is floored by
+# CPU token throughput (~15 tok/s on 2 vCPU), not that setup cost is small.
+# This session tests that diagnosis by moving serving to a T4 while holding the
+# serving stack (llama.cpp) fixed, so hardware and model size are the only
+# variables that change.
+#
+# It is a SPOT-CHECK of one data point, not a re-run of the evaluation matrix.
+# One short session, then the pool goes back to zero (cost_model.md sec 7
+# operational note 1).
+run:
+  n_tasks: 40
+  seed: 0
+  temperature: 0.7
+  max_depth: 2
+  max_plan_width: 12
+  max_followup_width: 2
+  max_expand_depth: 1
+  max_tokens: 1024
+  max_plan_tokens: 1024
+  tier: PLACEHOLDER
+  machine_type: PLACEHOLDER
+  families: []
+
+# Two classes so model-class switching (and therefore a real switch fraction)
+# still occurs, both served from the same T4 so their zeta values are
+# comparable. sha256 values come from the HuggingFace LFS oid, which IS the
+# sha256 of the file -- not a value anyone typed in by hand.
+models:
+  # ORDER MATTERS: run_one() takes the FIRST class as the workflow entry point.
+  #
+  # The 2026-08-26 run listed the 1.5B first with the 7B behind an escalation
+  # path, and across 40 tasks the verifier never chose to escalate
+  # (switch_fraction = 0.000). The 7B was loaded and its zeta measured, but it
+  # served no requests, so there was no p_bar for it and zeta/p_bar could only
+  # be computed for the 1.5B. That measures the wrong model: cost_model.md
+  # sec 7 exists to test the mechanism AT A REALISTIC MODEL SIZE, so the 7B
+  # has to be the model actually under load, not one reachable only if a small
+  # model volunteers to escalate.
+  - class: qwen2.5-7b-instruct-q4_k_m
+    gguf: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+    url: http://127.0.0.1:8081
+    escalates_to: null
+    sha256: 65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423
+    hf_url: https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+  # Kept so its zeta is measured on the same GPU for comparison. p_bar for this
+  # class already exists from the first GPU run (2.45s over 392 nodes).
+  - class: qwen2.5-1.5b-instruct-q4_k_m
+    gguf: qwen2.5-1.5b-instruct-q4_k_m.gguf
+    url: http://127.0.0.1:8082
+    escalates_to: null
+    sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+    hf_url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf

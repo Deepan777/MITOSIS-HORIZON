@@ -1,0 +1,38 @@
+{
+  "experiment": "e6_gamma_delta_sweep",
+  "git_sha": "491bc589109232e3500b9a75f814d23bdb959232",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "gammas": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "deltas": [
+      0.0,
+      0.088,
+      0.2,
+      0.4
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "measured_ratio": 9.69,
+    "measured_delta": 0.088,
+    "measured_epsilon": 0.188
+  },
+  "extra": {}
+}

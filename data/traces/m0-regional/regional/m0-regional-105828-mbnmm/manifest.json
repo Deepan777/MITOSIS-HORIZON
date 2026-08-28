@@ -1,0 +1,74 @@
+{
+ "git_sha": "cd812faf9146b025d96b685e723600112a2812fc-dirty",
+ "config_sha": "589848a746b0c2481b11b99939cd339b47e9e47e17d39970ea14ab46b01e3fad",
+ "config": {
+  "n_tasks": 60,
+  "seed": 0,
+  "temperature": 0.7,
+  "max_depth": 2,
+  "max_plan_width": 12,
+  "max_tokens": 1024,
+  "max_plan_tokens": 1024,
+  "max_followup_width": 2,
+  "max_expand_depth": 1,
+  "tier": "regional",
+  "machine_type": "e2-standard-4",
+  "families": []
+ },
+ "models": {
+  "qwen2.5-0.5b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8081",
+   "escalates_to": "qwen2.5-1.5b-instruct-q4_k_m",
+   "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8082",
+   "escalates_to": null,
+   "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  }
+ },
+ "model_setup_seconds_health": {
+  "qwen2.5-0.5b-instruct-q4_k_m": 0.0015837619999956587,
+  "qwen2.5-1.5b-instruct-q4_k_m": 0.0006550840000016933
+ },
+ "tasks_file": "/work/m0_tasks.jsonl",
+ "tasks_file_sha256": "7763d32a3a280e7a13c2506a02d385c474a181dac9ab79726230da5e9373e378",
+ "n_tasks_attempted": 60,
+ "n_tasks_failed": 0,
+ "failures": [],
+ "n_nodes": 877,
+ "max_plan_width": 12,
+ "n_plans": 97,
+ "n_plans_at_max_plan_width": 2,
+ "max_plan_tokens": 1024,
+ "max_carried_results": 12,
+ "max_followup_width": 2,
+ "max_expand_depth": 1,
+ "n_worker_expansions": 417,
+ "n_followups_at_ceiling": 62,
+ "n_expansions_blocked_by_depth": 140,
+ "followup_width_histogram": {
+  "0": 172,
+  "1": 183,
+  "2": 62
+ },
+ "plan_width_histogram": {
+  "0": 8,
+  "1": 31,
+  "2": 18,
+  "3": 16,
+  "4": 14,
+  "5": 3,
+  "6": 2,
+  "8": 1,
+  "10": 2,
+  "12": 2
+ },
+ "ctx_embedding_method": "hashed-char-trigram-l2norm-v1",
+ "hostname": "m0-regional-105828-mbnmm",
+ "platform": "Linux-6.12.85+-x86_64-with-glibc2.41",
+ "cpu_count": 4,
+ "started_utc": "2026-08-26T11:10:05Z",
+ "finished_utc": "2026-08-26T12:12:55Z",
+ "is_synthetic": false
+}

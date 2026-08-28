@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: mitosis
+Version: 0.1.0
+Summary: MITOSIS: anticipatory orchestration of self-expanding agentic workflows
+Requires-Python: >=3.11
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: networkx>=3.2
+Requires-Dist: simpy>=4.1
+Requires-Dist: pandas>=2.1
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1; extra == "dev"
+Requires-Dist: hypothesis>=6.90; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+Requires-Dist: mypy>=1.8; extra == "dev"
+Provides-Extra: gcp
+Requires-Dist: kubernetes>=29.0; extra == "gcp"
+Requires-Dist: google-cloud-billing>=1.13; extra == "gcp"
+Requires-Dist: google-cloud-storage>=2.14; extra == "gcp"
+Requires-Dist: google-cloud-bigquery>=3.17; extra == "gcp"

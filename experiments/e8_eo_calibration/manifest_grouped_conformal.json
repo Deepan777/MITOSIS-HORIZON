@@ -1,0 +1,13 @@
+{
+  "experiment": "e8_grouped_conformal",
+  "git_sha": "491bc589109232e3500b9a75f814d23bdb959232",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "seed": 0,
+    "deltas": "0.05,0.1,0.2,0.3",
+    "aggregation": "max over expansions within a workflow"
+  },
+  "extra": {}
+}

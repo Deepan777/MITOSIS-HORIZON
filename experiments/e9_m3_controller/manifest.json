@@ -1,0 +1,28 @@
+{
+  "experiment": "e9_m3_controller",
+  "git_sha": "46f0c3eb75d7420cc62e25f31448ed5da3f660d7",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "node": "gke-mitosis-edge-af424682-2t8l",
+    "gamma": 0.5,
+    "repeats": 3,
+    "lags_s": [
+      0,
+      10,
+      20,
+      30,
+      45,
+      60,
+      90,
+      120
+    ],
+    "model_classes": [
+      "qwen0.5b",
+      "qwen1.5b",
+      "smol360m"
+    ]
+  },
+  "extra": {}
+}

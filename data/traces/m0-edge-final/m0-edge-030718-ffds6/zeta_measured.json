@@ -1,0 +1,28 @@
+{
+ "qwen2.5-0.5b-instruct-q4_k_m": {
+  "load_to_healthy_s": 1.008,
+  "total_s": 1.173,
+  "measurement": "page-cache-warm lower bound on cold load",
+  "gpu_layers_offloaded": 0,
+  "source": "measured",
+  "download_s": 4.582,
+  "model_source": "gcs",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "machine_type": "e2-medium",
+  "tier": "edge",
+  "gguf": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+ },
+ "qwen2.5-1.5b-instruct-q4_k_m": {
+  "load_to_healthy_s": 39.385,
+  "total_s": 40.035,
+  "measurement": "page-cache-warm lower bound on cold load",
+  "gpu_layers_offloaded": 0,
+  "source": "measured",
+  "download_s": 9.688,
+  "model_source": "gcs",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "machine_type": "e2-medium",
+  "tier": "edge",
+  "gguf": "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ }
+}

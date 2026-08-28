@@ -1,0 +1,52 @@
+{
+ "latency_source": "emulated (configs/netem_profiles.yaml)",
+ "n_cells": 9,
+ "n_disagreements": 4,
+ "disagreements": [
+  {
+   "scenario": "edge_heavy",
+   "budget": 1,
+   "worst_choice": [
+    "regional"
+   ],
+   "mean_choice": [
+    "edge"
+   ]
+  },
+  {
+   "scenario": "edge_heavy",
+   "budget": 2,
+   "worst_choice": [
+    "edge",
+    "cloud"
+   ],
+   "mean_choice": [
+    "edge",
+    "regional"
+   ]
+  },
+  {
+   "scenario": "cloud_heavy",
+   "budget": 1,
+   "worst_choice": [
+    "regional"
+   ],
+   "mean_choice": [
+    "cloud"
+   ]
+  },
+  {
+   "scenario": "cloud_heavy",
+   "budget": 2,
+   "worst_choice": [
+    "edge",
+    "cloud"
+   ],
+   "mean_choice": [
+    "regional",
+    "cloud"
+   ]
+  }
+ ],
+ "note": "Validates POLICY only. Absolute milliseconds are emulated and must never be presented as measured -- see METHODOLOGY sec 1."
+}

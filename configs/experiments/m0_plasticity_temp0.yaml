@@ -1,0 +1,43 @@
+# M0 plasticity gate -- real run configuration (M0 sec 0.6/0.7).
+#
+# temperature is 0.7 because that is what real agent deployments run at.
+# H(v) measured at temperature 0 would capture only across-task variation,
+# so a temperature-0 arm is run separately (m0_plasticity_temp0.yaml) to
+# separate task-driven plasticity from decoding stochasticity. Reporting only
+# one of the two would leave "is this plasticity or just sampling noise?"
+# unanswered.
+#
+# tier/machine_type are OVERWRITTEN at run time by serving/run_m0.py with the
+# tier the Job actually landed on -- they are never asserted from config, so a
+# trace can not claim a machine it did not run on.
+run:
+  n_tasks: 120
+  seed: 0
+  temperature: 0.0
+  max_depth: 2            # verifier revise/escalate cycles
+  max_plan_width: 12      # raised: 1 of 9 plans hit the old ceiling of 8
+  max_followup_width: 2   # ReAct worker expansion; cost is width^depth
+  max_expand_depth: 1
+  max_tokens: 1024        # raised from 384: that cap truncated 4 of 10 tasks in
+                          # the 2026-08-25 edge run, and a truncated worker is a
+                          # lost workflow, not just a shorter answer
+  max_plan_tokens: 1024   # plans are the measurement; never let them truncate
+  tier: PLACEHOLDER
+  machine_type: PLACEHOLDER
+  families: []            # empty = both GSM8K and HotpotQA
+
+# sha256 values are MEASURED from the staged files (models/SHA256SUMS in the
+# bucket), not copied from a model card -- golden rule 7.
+models:
+  - class: qwen2.5-0.5b-instruct-q4_k_m
+    gguf: qwen2.5-0.5b-instruct-q4_k_m.gguf
+    url: http://127.0.0.1:8081
+    escalates_to: qwen2.5-1.5b-instruct-q4_k_m
+    sha256: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+    hf_url: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+  - class: qwen2.5-1.5b-instruct-q4_k_m
+    gguf: qwen2.5-1.5b-instruct-q4_k_m.gguf
+    url: http://127.0.0.1:8082
+    escalates_to: null
+    sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+    hf_url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf

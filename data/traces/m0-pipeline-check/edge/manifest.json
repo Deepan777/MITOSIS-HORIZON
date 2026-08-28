@@ -1,0 +1,85 @@
+{
+ "git_sha": "cd812faf9146b025d96b685e723600112a2812fc-dirty",
+ "config_sha": "fcd4ab0c7c7cffd48f7ff565c09f16416be97143ccf6f824678f38d3e33d408e",
+ "config": {
+  "n_tasks": 10,
+  "seed": 0,
+  "temperature": 0.7,
+  "max_depth": 2,
+  "max_plan_width": 8,
+  "max_tokens": 384,
+  "max_plan_tokens": 1024,
+  "max_followup_width": 2,
+  "max_expand_depth": 1,
+  "tier": "edge",
+  "machine_type": "e2-medium",
+  "families": []
+ },
+ "models": {
+  "qwen2.5-0.5b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8081",
+   "escalates_to": "qwen2.5-1.5b-instruct-q4_k_m",
+   "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m": {
+   "url": "http://127.0.0.1:8082",
+   "escalates_to": null,
+   "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  }
+ },
+ "model_setup_seconds_health": {
+  "qwen2.5-0.5b-instruct-q4_k_m": 0.00276695299999119,
+  "qwen2.5-1.5b-instruct-q4_k_m": 0.0008654760000013084
+ },
+ "tasks_file": "/work/m0_tasks.jsonl",
+ "tasks_file_sha256": "7763d32a3a280e7a13c2506a02d385c474a181dac9ab79726230da5e9373e378",
+ "n_tasks_attempted": 10,
+ "n_tasks_failed": 4,
+ "failures": [
+  {
+   "task_id": "gsm8k-0020",
+   "error": "TruncatedGenerationError: generation hit the 384-token limit after 384 tokens; the structure this node would have had is unobserved"
+  },
+  {
+   "task_id": "hotpot-0015",
+   "error": "TruncatedGenerationError: generation hit the 384-token limit after 384 tokens; the structure this node would have had is unobserved"
+  },
+  {
+   "task_id": "hotpot-0044",
+   "error": "TruncatedGenerationError: generation hit the 384-token limit after 384 tokens; the structure this node would have had is unobserved"
+  },
+  {
+   "task_id": "hotpot-0188",
+   "error": "TruncatedGenerationError: generation hit the 384-token limit after 384 tokens; the structure this node would have had is unobserved"
+  }
+ ],
+ "n_nodes": 70,
+ "max_plan_width": 8,
+ "n_plans": 9,
+ "n_plans_at_max_plan_width": 1,
+ "max_plan_tokens": 1024,
+ "max_followup_width": 2,
+ "max_expand_depth": 1,
+ "n_worker_expansions": 24,
+ "n_followups_at_ceiling": 1,
+ "n_expansions_blocked_by_depth": 3,
+ "followup_width_histogram": {
+  "0": 17,
+  "1": 6,
+  "2": 1
+ },
+ "plan_width_histogram": {
+  "0": 2,
+  "1": 3,
+  "2": 1,
+  "3": 2,
+  "8": 1
+ },
+ "ctx_embedding_method": "hashed-char-trigram-l2norm-v1",
+ "hostname": "m0-edge-124825-c5nc5",
+ "platform": "Linux-6.12.85+-x86_64-with-glibc2.41",
+ "cpu_count": 2,
+ "started_utc": "2026-08-25T13:34:46Z",
+ "finished_utc": "2026-08-25T14:00:37Z",
+ "is_synthetic": false
+}

@@ -1,0 +1,10 @@
+{
+ "hostname": "m0-edge-124825-c5nc5",
+ "tier": "edge",
+ "machine_type": "e2-medium",
+ "cpu_count": 2,
+ "threads": 2,
+ "ctx": 2048,
+ "slots": 1,
+ "harness_exit": 0
+}

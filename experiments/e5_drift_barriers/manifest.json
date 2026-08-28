@@ -1,0 +1,35 @@
+{
+  "experiment": "e5_drift_barriers",
+  "git_sha": "d3fc193af70ca05c6f5ebd33e1139a6502acc3dd",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "dim": 16,
+    "sigma_rad": 0.05,
+    "angles": [
+      0.0,
+      0.01,
+      0.03,
+      0.05,
+      0.1,
+      0.3,
+      0.8,
+      1.5
+    ],
+    "bit_widths": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "extra": {}
+}

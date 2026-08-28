@@ -1,0 +1,38 @@
+{
+ "measured_ratio": 9.69,
+ "node_counts": [
+  1,
+  2,
+  3,
+  6,
+  12,
+  24
+ ],
+ "estimator": "ratio of medians (matches run.py speedup_by_nodes)",
+ "median_speedup": {
+  "1": 2.262,
+  "2": 2.5815,
+  "3": 3.8388,
+  "6": 2.5981,
+  "12": 2.6433,
+  "24": 2.7013
+ },
+ "paired_ratio_iqr_low": {
+  "1": 1.3377,
+  "2": 2.7068,
+  "3": 2.1862,
+  "6": 1.8465,
+  "12": 2.1088,
+  "24": 2.5084
+ },
+ "paired_ratio_iqr_high": {
+  "1": 2.1379,
+  "2": 3.5904,
+  "3": 4.1647,
+  "6": 3.8447,
+  "12": 2.8176,
+  "24": 3.1249
+ },
+ "fraction_of_1node_advantage_retained_at_max_scale": 1.1942,
+ "advantage_persists": true
+}

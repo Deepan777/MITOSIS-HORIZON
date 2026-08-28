@@ -1,0 +1,25 @@
+{
+  "experiment": "e3_sxo_crash",
+  "git_sha": "d3fc193af70ca05c6f5ebd33e1139a6502acc3dd",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "params": {
+    "n_seeds": 40,
+    "sigma": 0.05,
+    "noise_levels": [
+      0.0,
+      0.02,
+      0.1,
+      0.3
+    ],
+    "crash_points": [
+      "before_token",
+      "after_token",
+      "after_exec",
+      "after_record",
+      "after_effect"
+    ]
+  },
+  "extra": {}
+}

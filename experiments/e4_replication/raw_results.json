@@ -1,0 +1,351 @@
+{
+  "tiers": [
+    "edge",
+    "regional",
+    "cloud"
+  ],
+  "scenarios": {
+    "edge_heavy": {
+      "edge": 0.8,
+      "regional": 0.15,
+      "cloud": 0.05
+    },
+    "balanced": {
+      "edge": 0.34,
+      "regional": 0.33,
+      "cloud": 0.33
+    },
+    "cloud_heavy": {
+      "edge": 0.05,
+      "regional": 0.15,
+      "cloud": 0.8
+    }
+  },
+  "latency_source": "emulated (configs/netem_profiles.yaml)",
+  "rows": [
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 1,
+      "objective": "worst",
+      "chosen": [
+        "regional"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 40.0,
+      "mean_read_ms": 22.015,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 1,
+      "objective": "mean",
+      "chosen": [
+        "edge"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 65.0,
+      "mean_read_ms": 7.08,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 2,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "cloud"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 25.0,
+      "mean_read_ms": 3.835,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 2,
+      "objective": "mean",
+      "chosen": [
+        "edge",
+        "regional"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 40.0,
+      "mean_read_ms": 2.095,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 3,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "edge_heavy",
+      "read_weights": {
+        "edge": 0.8,
+        "regional": 0.15,
+        "cloud": 0.05
+      },
+      "budget": 3,
+      "objective": "mean",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 1,
+      "objective": "worst",
+      "chosen": [
+        "regional"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 40.0,
+      "mean_read_ms": 21.733,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 1,
+      "objective": "mean",
+      "chosen": [
+        "regional"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 40.0,
+      "mean_read_ms": 21.733,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 2,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "cloud"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 25.0,
+      "mean_read_ms": 8.317,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 2,
+      "objective": "mean",
+      "chosen": [
+        "edge",
+        "cloud"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 25.0,
+      "mean_read_ms": 8.317,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 3,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "balanced",
+      "read_weights": {
+        "edge": 0.34,
+        "regional": 0.33,
+        "cloud": 0.33
+      },
+      "budget": 3,
+      "objective": "mean",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 1,
+      "objective": "worst",
+      "chosen": [
+        "regional"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 40.0,
+      "mean_read_ms": 33.265,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 1,
+      "objective": "mean",
+      "chosen": [
+        "cloud"
+      ],
+      "n_replicas": 1,
+      "worst_read_ms": 65.0,
+      "mean_read_ms": 9.33,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 2,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "cloud"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 25.0,
+      "mean_read_ms": 3.835,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 2,
+      "objective": "mean",
+      "chosen": [
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 2,
+      "worst_read_ms": 25.0,
+      "mean_read_ms": 1.345,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 3,
+      "objective": "worst",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    },
+    {
+      "scenario": "cloud_heavy",
+      "read_weights": {
+        "edge": 0.05,
+        "regional": 0.15,
+        "cloud": 0.8
+      },
+      "budget": 3,
+      "objective": "mean",
+      "chosen": [
+        "edge",
+        "regional",
+        "cloud"
+      ],
+      "n_replicas": 3,
+      "worst_read_ms": 0.1,
+      "mean_read_ms": 0.1,
+      "latency_source": "emulated (configs/netem_profiles.yaml)"
+    }
+  ]
+}
