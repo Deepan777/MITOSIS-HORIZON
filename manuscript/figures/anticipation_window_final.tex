@@ -1,0 +1,124 @@
+%% =====================================================================
+%% Figure 2 -- the anticipation window, as a timing schematic.
+%%
+%% Native TikZ/PGF; nothing here is rasterised. This figure has ONE job:
+%% show where model setup sits on the critical path under reactive
+%% scheduling (a) versus HORIZON (b). Structure is Figure 1's job and is
+%% deliberately not repeated here.
+%%
+%% GEOMETRY IS EXACT, not decorative. On a shared clock:
+%%      |A_v|      = 2.2   parent execution, the anticipation window
+%%      zeta       = 3.4   model setup
+%%      child exec = 1.6
+%%   (a) setup runs 2.2 -> 5.6, child 5.6 -> 7.2, so T_reactive = 7.2
+%%   (b) setup runs 0.0 -> 3.4, child 3.4 -> 5.0, so T_HORIZON  = 5.0
+%%   saving = 7.2 - 5.0 = 2.2 = |A_v| = zeta_hidden, which is the
+%%   identity this figure exists to show. zeta > |A_v| deliberately, so
+%%   that zeta_exposed = zeta - |A_v| = 1.2 is visible rather than zero.
+%%
+%% Bars are drawn as rectangles rather than sized nodes so that every
+%% edge lands on an exact clock coordinate. Lane half-height is 0.23,
+%% which is 2.3 mm at y=1cm.
+%%
+%% VISUAL LANGUAGE, never colour-alone (grayscale-safe):
+%%   solid border + mid grey    on the critical path
+%%   dashed border + pale grey  overlapped, off the critical path
+%%   dotted vertical            completion instant
+%% =====================================================================
+\begin{tikzpicture}[
+  x=0.90cm, y=1cm,
+  font=\footnotesize,
+  >=Latex,
+  costly/.style = {draw, thick, fill=black!28},          % costs critical path
+  hidden/.style = {draw, thick, dashed, fill=black!6},   % overlapped, free
+  exec/.style   = {draw, thick, fill=black!14},          % ordinary execution
+  lane/.style   = {font=\footnotesize, anchor=east, text=black!75},
+  %% white backdrop, so the window band and its dashed edges do not run
+  %% through the panel headings
+  panel/.style  = {font=\footnotesize\bfseries, anchor=west,
+                   fill=white, inner sep=1.5pt},
+  inbar/.style  = {font=\scriptsize, anchor=center},
+  note/.style   = {font=\scriptsize, align=center, text=black!75},
+  finish/.style = {densely dotted, thick, black!65},
+  brace/.style  = {decorate, decoration={brace, amplitude=3.5pt,
+                   mirror, raise=1pt}, black!65},
+]
+
+%% ---- shared clock -----------------------------------------------------
+\def\Afin{2.2}                        % child materialises
+\def\Zend{5.6}   \def\Treact{7.2}     % (a) setup end, completion
+\def\ZbEnd{3.4}  \def\Thor{5.0}       % (b) setup end, completion
+\def\h{0.23}                          % lane half-height
+
+%% ---- the anticipation window, behind everything -----------------------
+\begin{scope}[on background layer]
+  \fill[black!7] (0, -2.30) rectangle (\Afin, 0.45);
+\end{scope}
+\draw[black!35, densely dashed] (0,     -2.30) -- (0,     1.02);
+\draw[black!35, densely dashed] (\Afin, -2.30) -- (\Afin, 1.02);
+
+%% ---- window dimension line --------------------------------------------
+\draw[<->, black!65] (0, 1.02) -- (\Afin, 1.02);
+\node[anchor=south] at (1.1, 1.13) {$\mathcal{A}_v$: anticipation window};
+\node[note, anchor=west] at (2.34, 1.02) {child materialises};
+
+%% =====================  PANEL (a)  REACTIVE  ===========================
+\node[panel] at (-1.45, 0.64) {(a) Reactive scheduling};
+
+\node[lane] at (-0.12,  0.22) {parent};
+\node[lane] at (-0.12, -0.26) {worker};
+
+\draw[exec] (0, 0.22-\h) rectangle (\Afin, 0.22+\h);
+\node[inbar] at (1.1, 0.22) {parent $v$ executes};
+
+%% the worker lane is empty inside the window: that is the whole point
+\node[note, text width=1.75cm] at (1.1, -0.26)
+      {\emph{no admission}\\[-1pt] \emph{action}};
+
+\draw[costly] (\Afin, -0.26-\h) rectangle (\Zend,   -0.26+\h);
+\draw[exec]   (\Zend, -0.26-\h) rectangle (\Treact, -0.26+\h);
+\node[inbar] at (6.4, -0.26) {child};
+
+\draw[brace] (\Afin, -0.26-\h) -- (\Zend, -0.26-\h);
+\node[note, anchor=north] at (3.9, -0.62)
+      {full setup $\zeta$ exposed on the critical path};
+
+%% =====================  PANEL (b)  HORIZON  ============================
+\node[panel] at (-1.45, -1.20) {(b) HORIZON anticipatory reservation};
+
+\node[lane] at (-0.12, -1.60) {parent};
+\node[lane] at (-0.12, -2.08) {worker};
+
+\draw[exec] (0, -1.60-\h) rectangle (\Afin, -1.60+\h);
+\node[inbar] at (1.1, -1.60) {parent $v$ executes};
+
+%% setup begins when the reservation opens, at parent start
+\draw[hidden] (0,      -2.08-\h) rectangle (\Afin,  -2.08+\h);
+\draw[costly] (\Afin,  -2.08-\h) rectangle (\ZbEnd, -2.08+\h);
+\draw[exec]   (\ZbEnd, -2.08-\h) rectangle (\Thor,  -2.08+\h);
+\node[inbar] at (4.2, -2.08) {child};
+\node[inbar] at (1.1, -2.08) {model setup};
+
+\draw[brace] (0,     -2.08-\h) -- (\Afin,  -2.08-\h);
+\draw[brace] (\Afin, -2.08-\h) -- (\ZbEnd, -2.08-\h);
+\node[note, anchor=north] at (1.1, -2.44) {$\zeta_{\text{hidden}}$};
+\node[note, anchor=north] at (2.8, -2.44) {$\zeta_{\text{exposed}}$};
+
+%% placed bottom-left so it sits beside, not across, the bracket
+
+%% =====================  COMPLETION AND SAVING  =========================
+\draw[finish] (\Treact, 0.45) -- (\Treact, -2.95);
+\draw[finish] (\Thor,  -1.83) -- (\Thor,  -2.95);
+
+\node[note, anchor=south west] at (\Treact,  0.44) {$T_{\text{reactive}}$};
+\node[note, anchor=south west] at (\Thor,   -1.84) {$T_{\text{HORIZON}}$};
+
+\draw[brace] (\Thor, -2.97) -- (\Treact, -2.97);
+\node[note, anchor=north] at (6.1, -3.07) {saved critical-path time};
+
+\node[note, anchor=north west, text width=5.2cm, align=left]
+      at (-1.45, -2.95)
+      {Prediction miss, refusal at the ceiling, or expiry
+       follows the reactive path in~(a).};
+
+\end{tikzpicture}
