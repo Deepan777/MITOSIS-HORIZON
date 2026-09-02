@@ -1,0 +1,142 @@
+%% =====================================================================
+%% Figure 1 -- MITOSIS system architecture.
+%%
+%% Native TikZ/PGF; nothing here is rasterised.
+%%
+%% This figure shows STRUCTURE (control and data flow). The temporal
+%% mechanism -- how setup latency is overlapped -- is Figure 2, and is
+%% deliberately not repeated here.
+%%
+%% Visual language, consistent throughout, never colour-alone:
+%%   thick solid      materialised task execution (the real workload)
+%%   solid            control flow
+%%   dashed           prediction / speculative intent
+%%   dotted           refusal, expiry, reactive fallback
+%%   dashed container supporting facilities, off the critical path
+%% Fills are grey levels only, so meaning survives grayscale printing.
+%%
+%% COST SEMANTICS. The reactive path pays the FULL zeta: admission cannot
+%% begin until the child materialises. Equation (4)'s zeta_exposed applies
+%% only to setup already started inside the anticipation window, i.e. to
+%% the promotion path.
+%% =====================================================================
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Latex,
+  plane/.style   = {draw=black!40, rounded corners=2pt, inner sep=7pt},
+  planelbl/.style= {font=\scriptsize\bfseries, text=black!60, inner sep=2pt},
+  unit/.style    = {draw, thick, rounded corners=2pt, align=center,
+                    fill=black!6, inner sep=4pt, minimum height=8mm,
+                    minimum width=30mm},
+  small/.style   = {draw, rounded corners=2pt, align=center, fill=white,
+                    inner sep=3pt, font=\scriptsize, minimum height=6.5mm},
+  slot/.style    = {draw, rounded corners=1pt, align=center, font=\scriptsize,
+                    minimum height=5mm, minimum width=15mm},
+  supp/.style    = {draw, dashed, rounded corners=2pt, align=center,
+                    fill=white, inner sep=4pt, font=\scriptsize},
+  note/.style    = {font=\scriptsize, align=center, inner sep=1.5pt},
+  run/.style     = {->, line width=1.15pt},
+  ctl/.style     = {->, thick},
+  prd/.style     = {->, thick, dashed},
+  fbk/.style     = {->, thick, dotted},
+]
+
+%% =========================== PLANE 1 =================================
+\node[unit, minimum width=32mm] (parent) at (1.7, 0)
+      {Parent $v$\\[1pt] \scriptsize $(r_v,\, c_v,\, m_v,\, h_v)$};
+\node[small, minimum width=32mm, dashed] (child) at (1.7, -1.70)
+      {child fragment $F_v$\\ \emph{not yet materialised}};
+\node[unit, minimum width=32mm, fill=black!12] (realchild) at (1.7, -3.40)
+      {child materialises\\[1pt] \scriptsize required class $m_w$};
+
+\draw[fbk] (parent.south) -- node[note, right, xshift=1pt] {on completion} (child.north);
+\draw[run] (child.south) -- (realchild.north);
+
+\begin{scope}[on background layer]
+  \node[plane, fit=(parent)(child)(realchild), fill=black!2] (P1) {};
+\end{scope}
+\node[planelbl, anchor=south] at (P1.north) {1\quad Agent workflow};
+
+%% =========================== PLANE 2 =================================
+\node[unit, minimum width=34mm] (eo) at (7.00, 0)
+      {Expansion Oracle\\[1pt] \scriptsize conformal set $C_\delta(v)$};
+\node[small, minimum width=34mm] (broker) at (7.00, -1.70)
+      {HORIZON broker\\ $B=\lfloor \gamma S \rfloor$};
+\node[small, minimum width=15mm] (refuse) at (5.75, -2.95) {refuse};
+\node[small, minimum width=15mm] (admit)  at (8.25, -2.95) {admit};
+
+\draw[prd] (parent.east) -- node[note, above] {at $t_v^{\text{start}}$} (eo.west);
+\draw[prd] (eo.south) -- node[note, right, xshift=1pt] {$|C_\delta(v)|$ candidates}
+      (broker.north);
+\draw[prd] (broker.south) -- (admit.north);
+\draw[fbk] (broker.south) -- (refuse.north);
+
+\begin{scope}[on background layer]
+  \node[plane, fit=(eo)(broker)(admit)(refuse), fill=black!2] (P2) {};
+\end{scope}
+\node[planelbl, anchor=south] at (P2.north) {2\quad Prediction and admission control};
+
+%% =========================== PLANE 3 =================================
+\node[unit, minimum width=36mm] (ctrl) at (13.30, 0) {Reservation controller};
+\node[small, minimum width=26mm] (api)  at (13.30, -1.30) {Kubernetes API};
+
+\node[slot, fill=black!12] (slotA) at (12.10, -2.55) {$m_A$ resident};
+\node[slot, dashed]        (slotB) at (14.50, -2.55) {$m_B$ reserved};
+\node[note, anchor=south]  (wlbl)  at (13.30, -2.16) {worker node: residency slots};
+\node[draw, rounded corners=2pt, fit=(slotA)(slotB)(wlbl), inner sep=3.5pt] (worker) {};
+
+\node[small, minimum width=36mm, fill=black!12] (promote) at (13.30, -4.35)
+      {\textbf{promotion}: $m_w = m_{\text{reserved}}$\\ warm start};
+\node[small, minimum width=36mm] (reactive) at (13.30, -5.55)
+      {\textbf{reactive admission}\\ pays full $\zeta$};
+
+\draw[ctl] (admit.east) -- (9.75, -2.95) -- (9.75, 0) -- (ctrl.west);
+\draw[ctl] (ctrl.south) -- (api.north);
+\draw[prd] (api.south) -- node[note, right, xshift=1pt] {prewarm} (worker.north);
+\draw[ctl] (worker.south) -- (promote.north);
+\draw[fbk] (refuse.south) -- (5.75, -3.75) -- (10.45, -3.75)
+      -- (10.45, -5.55) -- (reactive.west);
+\draw[fbk] (promote.south) -- node[note, right, xshift=1pt] {miss or expiry}
+      (reactive.north);
+
+%% the materialised child selects between promotion and reactive admission
+\draw[run] (realchild.east) -- (4.05, -3.40) -- (4.05, -4.35)
+      -- node[note, above, pos=0.42] {child arrives} (promote.west);
+
+\begin{scope}[on background layer]
+  \node[plane, fit=(ctrl)(api)(worker)(promote)(reactive), fill=black!2] (P3) {};
+\end{scope}
+\node[planelbl, anchor=south] at (P3.north) {3\quad Kubernetes execution};
+
+%% =========================== PLANE 4 =================================
+\node[small, minimum width=32mm] (scl) at (5.30, -6.85) {Semantic Commit Log};
+\node[small, minimum width=28mm] (eff) at (9.90, -6.85) {irreversible effect};
+
+\draw[run] (realchild.south) -- (1.7, -6.85) -- (scl.west);
+\draw[run] (scl.east) -- node[note, above] {effect token} (eff.west);
+
+\begin{scope}[on background layer]
+  \node[plane, fit=(scl)(eff), fill=black!2] (P4) {};
+\end{scope}
+\node[planelbl, anchor=south] at (P4.north) {4\quad Effect commit};
+
+%% ---------- supporting facilities, off the critical path -------------
+\node[supp, minimum width=36mm] (supp) at (13.30, -6.85)
+      {\textbf{Supporting deployment controls}\\[1pt]
+       VDE (replica placement)\\ RAC (tail-aware admission)};
+\draw[dotted, thick] (supp.east) -- (16.30, -6.85) -- (16.30, -2.55)
+      -- (worker.east);
+
+%% ---------- legend ----------------------------------------------------
+\begin{scope}[shift={(0.30, -8.10)}]
+  \draw[run] (0, 0.22) -- (0.62, 0.22);
+  \node[note, anchor=west] at (0.70, 0.22) {materialised execution};
+  \draw[ctl] (0, -0.18) -- (0.62, -0.18);
+  \node[note, anchor=west] at (0.70, -0.18) {control};
+  \draw[prd] (6.30, 0.22) -- (6.92, 0.22);
+  \node[note, anchor=west] at (7.00, 0.22) {prediction / speculation};
+  \draw[fbk] (6.30, -0.18) -- (6.92, -0.18);
+  \node[note, anchor=west] at (7.00, -0.18) {refusal, expiry, fallback};
+\end{scope}
+
+\end{tikzpicture}

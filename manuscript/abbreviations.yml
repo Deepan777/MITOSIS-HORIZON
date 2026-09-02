@@ -1,0 +1,79 @@
+# Canonical abbreviation map for the MITOSIS manuscript.
+#
+# This file is the single source of truth. tables/abbreviations.tex and the
+# acronym checks in scripts/validate_fgcs_submission.py are both verified
+# against it.
+#
+# MEMBERSHIP RULE. An abbreviation belongs here only if it is used more than
+# once across the manuscript and its figures. Terms used once are spelled out
+# and carry no abbreviation (see `removed` below).
+#
+# Mathematical symbols are deliberately absent. rho, zeta, gamma, delta,
+# epsilon, sigma, eta, alpha, p-bar, A_v and W(v) are notation, not
+# abbreviations, and are defined in prose at the equation where each first
+# appears.
+
+abbreviations:
+  API: application programming interface
+  ARB: Anticipatory Reservation Broker
+  DAG: directed acyclic graph
+  EO:  Expansion Oracle
+  KV:  key-value
+  LRU: least recently used
+  PWG: Plastic Workflow Graph
+  RAC: Risk-Aware Capacity control
+  RQ:  research question
+  VDE: Virtual Data Estate
+
+# Proper names. NOT abbreviations; no expansion is invented for any of them.
+# MITOSIS and HORIZON in particular are method names, not acronyms.
+proper_names:
+  - MITOSIS
+  - HORIZON
+  - MIN            # Belady's MIN, the algorithm's published name
+  - AWTO           # system names taken from the cited publications
+  - W-LA
+  - Pythia
+  - KVFlow
+  - SpecBox
+  - Kairos
+  - MARS
+  - AIOS
+  - Chimera
+  - INFaaS
+  - ESMO
+  - ReAct
+  - NVIDIA
+  - T4
+  - GSM8K
+  - HotpotQA
+  - Qwen2.5
+  - SmolLM2
+  - PostgreSQL
+  - Kubernetes
+
+# Table-local, defined in the caption where it appears (Table 2).
+caption_defined:
+  NR: not reported
+
+# Units, model quantisation tags and digest names: conventional notation.
+units_and_tags:
+  - GB
+  - GiB
+  - Q4
+  - Q8
+  - SHA-256
+  - AI            # only in "generative AI", Elsevier's prescribed heading
+
+# Abbreviations deliberately REMOVED because each was used only once.
+# The full term is now spelled out at that single occurrence.
+removed:
+  LLM:  large language model          # now "language-model-driven"
+  GPU:  graphics processing unit      # now "graphics-processing-unit runs"
+  FIFO: first-in-first-out
+  LFU:  least-frequently-used
+  SCL:  Semantic Commit Log
+  CI:   confidence interval           # table header now reads [95%]
+  SXO:  ---                           # encoded "semantic exactly-once", a
+                                      # reading the manuscript does not claim;
+                                      # replaced by "(sigma, eta)-effect-bounded"

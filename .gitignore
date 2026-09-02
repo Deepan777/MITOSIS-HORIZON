@@ -24,3 +24,12 @@ kubeconfig*
 
 # Local build output
 *.log
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.out
+*.spl
+*.synctex.gz
+manuscript/figures.pdf
