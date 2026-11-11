@@ -1,0 +1,67 @@
+{
+  "experiment": "e12_feature_ablation",
+  "git_sha": "c06fbaabbe88658e4183a5329660304fe724f906",
+  "git_dirty": false,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "params": {
+    "delta": 0.1,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "n_source_dbs": 9,
+    "source_dbs": [
+      "data/traces/m0-edge-final/m0-edge-030718-4rnxg/m0_real.db",
+      "data/traces/m0-edge-final/m0-edge-030718-brwxx/m0_real.db",
+      "data/traces/m0-edge-final/m0-edge-030718-ffds6/m0_real.db",
+      "data/traces/m0-edge-final/m0-edge-030718-gmdqn/m0_real.db",
+      "data/traces/m0-edge-final/m0-edge-030718-px2t9/m0_real.db",
+      "data/traces/m0-edge-v6/edge/m0_real.db",
+      "data/traces/m0-gpu/m0-gpu-041654-m47jj/m0_real.db",
+      "data/traces/m0-gpu-7b/m0-gpu-045313-pxqzn/m0_real.db",
+      "data/traces/m0-regional/regional/m0-regional-105828-mbnmm/m0_real.db"
+    ],
+    "feature_sets": [
+      [],
+      [
+        "role"
+      ],
+      [
+        "model_class"
+      ],
+      [
+        "depth"
+      ],
+      [
+        "role",
+        "model_class"
+      ],
+      [
+        "role",
+        "depth"
+      ],
+      [
+        "model_class",
+        "depth"
+      ],
+      [
+        "role",
+        "model_class",
+        "depth"
+      ]
+    ]
+  },
+  "extra": {
+    "n_expansions": 3130,
+    "n_workflows": 213
+  }
+}
