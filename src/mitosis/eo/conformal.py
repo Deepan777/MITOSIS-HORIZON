@@ -37,14 +37,35 @@ from mitosis.model.types import Fragment, NodeLabel, ProcessingDemand, Role, Sid
 from mitosis.sim.predictor import PredictedChild, PredictionSet
 
 
-def context_key(role: Role, model_class: str, depth: int, *, depth_cap: int = 3) -> tuple:
+#: The feature set the deployed oracle conditions on. Named so that an
+#: ablation exercises THIS predictor with a restricted key rather than a
+#: reimplementation of it -- a separate implementation could differ from the
+#: evaluated one in ways the ablation would then silently attribute to the
+#: features.
+DEFAULT_FEATURES: tuple[str, ...] = ("role", "model_class", "depth")
+
+
+def context_key(role: Role, model_class: str, depth: int, *, depth_cap: int = 3,
+                features: tuple[str, ...] = DEFAULT_FEATURES) -> tuple:
     """The conditioning context.
 
     Depth is clipped: beyond a couple of levels the sample count per exact
     depth collapses and the estimate becomes noise. Clipping pools the tail
     into one bucket rather than producing confident nonsense from n=1.
+
+    `features` selects which components condition the distribution. The
+    default reproduces the deployed key exactly; restricting it is what the
+    feature ablation varies. An empty tuple yields a single global context,
+    i.e. an unconditioned predictor, which is the ablation's null baseline.
     """
-    return (role.value, model_class, min(depth, depth_cap))
+    parts: list = []
+    if "role" in features:
+        parts.append(role.value)
+    if "model_class" in features:
+        parts.append(model_class)
+    if "depth" in features:
+        parts.append(min(depth, depth_cap))
+    return tuple(parts)
 
 
 @dataclass
@@ -58,6 +79,9 @@ class ConformalExpansionOracle:
 
     target_delta: float = 0.1
     depth_cap: int = 3
+    #: Restricting this is how the feature ablation (e12) varies the context
+    #: while holding the rest of the predictor fixed.
+    features: tuple[str, ...] = DEFAULT_FEATURES
     # context -> Counter over fragment_key
     _dist: dict[tuple, Counter] = field(default_factory=dict)
     _global: Counter = field(default_factory=Counter)
@@ -65,12 +89,16 @@ class ConformalExpansionOracle:
     _fitted: bool = False
     _calibrated: bool = False
 
+    def _ctx(self, role: Role, model_class: str, depth: int) -> tuple:
+        return context_key(role, model_class, depth,
+                           depth_cap=self.depth_cap, features=self.features)
+
     # -- training ------------------------------------------------------------
 
     def fit(self, train: list[ExpansionExample]) -> "ConformalExpansionOracle":
         dist: dict[tuple, Counter] = defaultdict(Counter)
         for e in train:
-            dist[context_key(e.role, e.model_class, e.depth, depth_cap=self.depth_cap)][e.fragment_key] += 1
+            dist[self._ctx(e.role, e.model_class, e.depth)][e.fragment_key] += 1
             self._global[e.fragment_key] += 1
         self._dist = dict(dist)
         self._fitted = True
@@ -83,12 +111,25 @@ class ConformalExpansionOracle:
         fallback is what keeps coverage honest on contexts the training split
         never showed -- returning an empty set there would silently look like
         perfect precision while actually covering nothing.
+
+        Ties are broken on the fragment key, NOT on insertion order.
+        Counter.most_common() orders equal counts by first insertion, which
+        here is the order training examples were read, which is the order the
+        trace stores were listed on the command line. Coverage and set size are
+        insensitive to that ordering, but epsilon is not: it asks whether the
+        TOP-ranked candidate names the right model classes, so a tie resolved
+        differently changes it. Measured on the published corpus the effect is
+        epsilon = 0.2213 against 0.2227 at delta = 0.05 purely from passing the
+        same nine stores in a different order. A published number that depends
+        on argument order is not reproducible, so the order is made explicit
+        here rather than inherited from the filesystem.
         """
         counter = self._dist.get(ctx) or self._global
         total = sum(counter.values())
         if total == 0:
             return []
-        return [(k, c / total) for k, c in counter.most_common()]
+        ordered = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))
+        return [(k, c / total) for k, c in ordered]
 
     # -- conformal calibration ----------------------------------------------
 
@@ -105,7 +146,7 @@ class ConformalExpansionOracle:
             raise RuntimeError("fit() before calibrate()")
         scores = []
         for e in cal:
-            ctx = context_key(e.role, e.model_class, e.depth, depth_cap=self.depth_cap)
+            ctx = self._ctx(e.role, e.model_class, e.depth)
             probs = dict(self._ranked(ctx))
             scores.append(1.0 - probs.get(e.fragment_key, 0.0))
         if not scores:
@@ -127,7 +168,7 @@ class ConformalExpansionOracle:
         """
         if not self._calibrated:
             raise RuntimeError("calibrate() before predict")
-        ctx = context_key(role, model_class, depth, depth_cap=self.depth_cap)
+        ctx = self._ctx(role, model_class, depth)
         ranked = self._ranked(ctx)
         kept = [(k, p) for k, p in ranked if (1.0 - p) <= self._threshold]
         # NEVER return an empty set while any candidate exists.
