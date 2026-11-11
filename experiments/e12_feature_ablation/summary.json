@@ -1,0 +1,291 @@
+{
+ "git_sha": "c06fbaabbe88658e4183a5329660304fe724f906",
+ "delta": 0.1,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "n_expansions": 3130,
+ "n_workflows": 213,
+ "source_dbs": [
+  "data/traces/m0-edge-final/m0-edge-030718-4rnxg/m0_real.db",
+  "data/traces/m0-edge-final/m0-edge-030718-brwxx/m0_real.db",
+  "data/traces/m0-edge-final/m0-edge-030718-ffds6/m0_real.db",
+  "data/traces/m0-edge-final/m0-edge-030718-gmdqn/m0_real.db",
+  "data/traces/m0-edge-final/m0-edge-030718-px2t9/m0_real.db",
+  "data/traces/m0-edge-v6/edge/m0_real.db",
+  "data/traces/m0-gpu/m0-gpu-041654-m47jj/m0_real.db",
+  "data/traces/m0-gpu-7b/m0-gpu-045313-pxqzn/m0_real.db",
+  "data/traces/m0-regional/regional/m0-regional-105828-mbnmm/m0_real.db"
+ ],
+ "by_feature_set": [
+  {
+   "features": [],
+   "label": "(none)",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.0866,
+    "min": 0.0752,
+    "max": 0.1332
+   },
+   "coverage": {
+    "median": 0.9134,
+    "min": 0.8668,
+    "max": 0.9248
+   },
+   "mean_set_size": {
+    "median": 18.5,
+    "min": 16.0,
+    "max": 22.0
+   },
+   "empirical_epsilon": {
+    "median": 0.4864,
+    "min": 0.454,
+    "max": 0.508
+   },
+   "n_contexts_learned": {
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "features": [
+    "role"
+   ],
+   "label": "role",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.0972,
+    "min": 0.068,
+    "max": 0.1161
+   },
+   "coverage": {
+    "median": 0.9028,
+    "min": 0.8839,
+    "max": 0.932
+   },
+   "mean_set_size": {
+    "median": 4.707,
+    "min": 4.531,
+    "max": 5.402
+   },
+   "empirical_epsilon": {
+    "median": 0.3912,
+    "min": 0.37,
+    "max": 0.4231
+   },
+   "n_contexts_learned": {
+    "median": 5.0,
+    "min": 5,
+    "max": 5
+   }
+  },
+  {
+   "features": [
+    "model_class"
+   ],
+   "label": "model_class",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.091,
+    "min": 0.0794,
+    "max": 0.1094
+   },
+   "coverage": {
+    "median": 0.9089,
+    "min": 0.8906,
+    "max": 0.9206
+   },
+   "mean_set_size": {
+    "median": 7.941,
+    "min": 7.335,
+    "max": 8.675
+   },
+   "empirical_epsilon": {
+    "median": 0.4894,
+    "min": 0.4686,
+    "max": 0.5204
+   },
+   "n_contexts_learned": {
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   }
+  },
+  {
+   "features": [
+    "depth"
+   ],
+   "label": "depth",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.1006,
+    "min": 0.0849,
+    "max": 0.1308
+   },
+   "coverage": {
+    "median": 0.8995,
+    "min": 0.8692,
+    "max": 0.9151
+   },
+   "mean_set_size": {
+    "median": 9.661,
+    "min": 8.987,
+    "max": 11.208
+   },
+   "empirical_epsilon": {
+    "median": 0.4224,
+    "min": 0.3874,
+    "max": 0.4872
+   },
+   "n_contexts_learned": {
+    "median": 4.0,
+    "min": 4,
+    "max": 4
+   }
+  },
+  {
+   "features": [
+    "role",
+    "model_class"
+   ],
+   "label": "role+model_class",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.0854,
+    "min": 0.0627,
+    "max": 0.1229
+   },
+   "coverage": {
+    "median": 0.9146,
+    "min": 0.8771,
+    "max": 0.9373
+   },
+   "mean_set_size": {
+    "median": 2.6095,
+    "min": 2.337,
+    "max": 2.931
+   },
+   "empirical_epsilon": {
+    "median": 0.2695,
+    "min": 0.2285,
+    "max": 0.2838
+   },
+   "n_contexts_learned": {
+    "median": 15.0,
+    "min": 15,
+    "max": 15
+   }
+  },
+  {
+   "features": [
+    "role",
+    "depth"
+   ],
+   "label": "role+depth",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.1035,
+    "min": 0.0835,
+    "max": 0.1258
+   },
+   "coverage": {
+    "median": 0.8965,
+    "min": 0.8742,
+    "max": 0.9165
+   },
+   "mean_set_size": {
+    "median": 3.962,
+    "min": 3.636,
+    "max": 4.329
+   },
+   "empirical_epsilon": {
+    "median": 0.3486,
+    "min": 0.3281,
+    "max": 0.3763
+   },
+   "n_contexts_learned": {
+    "median": 12.0,
+    "min": 12,
+    "max": 12
+   }
+  },
+  {
+   "features": [
+    "model_class",
+    "depth"
+   ],
+   "label": "model_class+depth",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.089,
+    "min": 0.063,
+    "max": 0.1171
+   },
+   "coverage": {
+    "median": 0.911,
+    "min": 0.8829,
+    "max": 0.937
+   },
+   "mean_set_size": {
+    "median": 4.404,
+    "min": 4.142,
+    "max": 4.65
+   },
+   "empirical_epsilon": {
+    "median": 0.3799,
+    "min": 0.3534,
+    "max": 0.4149
+   },
+   "n_contexts_learned": {
+    "median": 12.0,
+    "min": 12,
+    "max": 12
+   }
+  },
+  {
+   "features": [
+    "role",
+    "model_class",
+    "depth"
+   ],
+   "label": "role+model_class+depth",
+   "n_seeds": 10,
+   "empirical_delta": {
+    "median": 0.0933,
+    "min": 0.0765,
+    "max": 0.1249
+   },
+   "coverage": {
+    "median": 0.9067,
+    "min": 0.8751,
+    "max": 0.9235
+   },
+   "mean_set_size": {
+    "median": 2.26,
+    "min": 2.034,
+    "max": 2.363
+   },
+   "empirical_epsilon": {
+    "median": 0.2026,
+    "min": 0.1739,
+    "max": 0.2376
+   },
+   "n_contexts_learned": {
+    "median": 36.0,
+    "min": 35,
+    "max": 36
+   }
+  }
+ ],
+ "generated_utc": "2026-11-11T09:39:56Z"
+}
