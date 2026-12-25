@@ -103,9 +103,9 @@ highest measured ratio it **exceeds the clairvoyant optimal cache**:
 
 | measured zeta/p_bar | HORIZON | Belady MIN (optimal cache) | OPT proxy |
 |---|---|---|---|
-| 9.69 (7B / T4) | **2.54x** | 1.14x | 8.51x |
-| 1.13 (1.5B / T4) | 1.65x | 1.08x | 1.97x |
-| 0.25 (1.5B / e2-standard-4) | 1.06x | 1.03x | 1.17x |
+| 9.69 (7B / T4) | 2.54x (withdrawn) | 1.14x | 8.51x |
+| 1.13 (1.5B / T4) | 1.65x (withdrawn) | 1.08x | 1.97x |
+| 0.25 (1.5B / e2-standard-4) | 1.06x (withdrawn) | 1.03x | 1.17x |
 
 Belady's MIN is provably the best any EVICTION policy can do, so beating it
 cannot be explained by better caching. The remaining mechanism is the one the
@@ -259,8 +259,8 @@ node pool (already in `docs/service_map.md`).
 ### M5 -- the netem contract is applied and calibrated
 - `src/mitosis/vde/netem.py` + `tests/test_netem.py` (6 tests).
 - `experiments/e10_netem_live/`: all three declared links applied with
-  `tc netem` on a real node, each qdisc confirmed, **worst error 0.14ms
-  (0.5%)**. Baseline 0.057ms before / 0.055ms after -- no residual qdisc.
+  `tc netem` on a real node, each qdisc confirmed, **worst error 0.21 ms
+  (0.74%; an earlier 0.14 ms included the baseline delay)**. Baseline 0.057ms before / 0.055ms after -- no residual qdisc.
 - Resolves the netem half of THREATS #6. Does NOT make the tiers real.
 
 ### M7 -- hardware cross-check

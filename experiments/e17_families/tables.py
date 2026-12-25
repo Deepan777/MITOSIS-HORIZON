@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 A, B = (json.loads((HERE / f).read_text()) for f in ("summary.json", "shared_summary.json"))
 rows = []
 for fam, name in (("code", "Code generation"), ("tools", "Tool use")):
-    for i, (p, lab) in enumerate((("cost_marginal", "Cost test"), ("warm_pool", "Warm pool"), ("declared", "Declared graph"), ("declared2", "Declared graph, two levels"))):
+    for i, (p, lab) in enumerate((("top", r"HORIZON($\gamma$)"), ("cost_marginal", "Cost test"), ("warm_pool", "Warm pool"), ("declared", "Declared graph"), ("declared2", "Declared graph, two levels"))):
         c = [f"{S[fam][r][p]['median']:.2f} [{S[fam][r][p]['lo']:.2f}, {S[fam][r][p]['hi']:.2f}]" for r in ("0.25", "1.13", "9.69") for S in (A, B)]
         rows.append(f"{name if i == 0 else ''} & {lab} & " + " & ".join(c) + r" \\")
     rows.append(r"\addlinespace" if fam == "code" else "")

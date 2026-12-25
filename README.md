@@ -118,7 +118,7 @@ numerical equality.
 - **RQ7 requires GKE.** Provisioning latency and inter-tier emulation are
   wall-clock measurements and will differ between accounts, regions and days.
 - **Tier separation is emulated** with `tc netem` inside one zone, calibrated
-  to 0.47% worst-case error. It is not physical geographic separation.
+  to within 0.21 ms or 0.74% of the configured delay. It is not physical geographic separation.
 - **Trace collection is not re-runnable as published**, because it requires
   model weights and the dataset splits, which are not redistributed.
 - The edge-tier corpus is a truncated prefix (memory eviction ended collection

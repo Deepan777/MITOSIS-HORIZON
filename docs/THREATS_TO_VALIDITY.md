@@ -47,7 +47,7 @@ Write entries here AS issues are found, not retroactively at submission time.
    **PARTIALLY RESOLVED 2026-08-27.** The netem half is no longer an
    assumption: `experiments/e10_netem_live` applies every link in
    `configs/netem_profiles.yaml` with `tc netem` on a real node and measures
-   the result. All three links land within **0.14ms (0.5%)** of their
+   the result. All three links land within **0.21 ms (0.74%)** of their
    configured delay, each qdisc confirmed by `tc qdisc show`, with the
    baseline returning to 0.055ms after teardown. Measured intra-cluster TCP
    connect is **0.057ms**, which independently supports the profile's 0.1ms

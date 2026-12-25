@@ -69,9 +69,10 @@ def replicas():
 
 
 def size_filter():
-    m, out = A.read("main"), []
-    for name, a, b in (("HORIZON($\\gamma$)", "reactive_eft", "horizon_eft"), ("Declared graph, one level", "reactive_eft", "declared"),
-                       ("Declared graph, two levels", "reactive_eft", "declared_chained")):
+    main, fresh, out = A.read("main"), A.read("confirm"), []   # the cost test and the warm pool were run on the second set
+    for m, name, a, b in ((main, "HORIZON($\\gamma$)", "reactive_eft", "horizon_eft"), (main, "Declared graph, one level", "reactive_eft", "declared"),
+                          (main, "Declared graph, two levels", "reactive_eft", "declared_chained"),
+                          (fresh, "HORIZON, cost test", "reactive", "cost_marginal"), (fresh, "Warm pool", "reactive", "warm_pool")):
         for k in (0, 4, 8, 16):
             w = {r: A.wide(m[(m.rho == r) & (m.n_tasks >= k)]) for r in R3}
             out.append(f"{name if k == 0 else ''} & {k} & {len(w[.25])} & " + " & ".join(ci(A.paired(w[r][a], w[r][b])) for r in R3) + " \\\\")

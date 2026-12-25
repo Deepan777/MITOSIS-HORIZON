@@ -27,7 +27,7 @@ the intra-zone case rather than an unverified one.
 **The emulator is now calibrated rather than merely specified.**
 `experiments/e10_netem_live` applies each declared link with `tc netem` on a
 real node and measures the resulting TCP connect time: all three links land
-within **0.14ms (0.5%) of their configured delay**, and the qdisc is confirmed
+within **0.21 ms (0.74%) of their configured delay**, and the qdisc is confirmed
 present by `tc qdisc show` in each case. That converts "these latencies could
 be produced" from an assumption about the emulator into a property of it with
 a stated error.
