@@ -1,0 +1,19 @@
+{
+  "experiment": "e15_revision_suite",
+  "git_sha": "bea4b0e9b42d7ac52d2a19f80dc4eef74f552312",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "params": {
+    "part": "scale",
+    "seeds": [
+      20000,
+      20399
+    ],
+    "p_bar": 40.30933745583039,
+    "gamma": 0.5,
+    "delta": 0.1,
+    "rows": 19200
+  },
+  "extra": {}
+}

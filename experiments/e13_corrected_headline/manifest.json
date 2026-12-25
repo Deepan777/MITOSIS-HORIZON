@@ -1,0 +1,36 @@
+{
+  "experiment": "e13_corrected_headline",
+  "git_sha": "eababb510a804f287ff4dcf4daaff697eb4d8c31",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "params": {
+    "seeds": [
+      0,
+      199
+    ],
+    "rhos": [
+      0.25,
+      0.5,
+      1.13,
+      2.0,
+      4.0,
+      9.69
+    ],
+    "p_bar": 40.30933745583039,
+    "gamma": 0.5,
+    "delta": 0.1,
+    "epsilon": 0.188,
+    "fit_seeds": [
+      10000,
+      10999
+    ],
+    "n_nodes": 3,
+    "residency": 2,
+    "slots": 2,
+    "ttl": "2*(zeta+p_bar)"
+  },
+  "extra": {
+    "note": "simulator sources committed; other uncommitted files in the tree equal release artifact-v2.0"
+  }
+}

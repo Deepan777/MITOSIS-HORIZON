@@ -2,12 +2,12 @@
 
 Research implementation and reproduction package for:
 
-**Bounded Anticipatory Model Reservation for Runtime-Expanding Agentic
-Workflows on a Cloud Substrate**
+**Anticipatory Model Reservation for Runtime-Expanding Agentic Workflows on a
+Cloud Substrate**
 P. Deepanramkumar, A. Helen Sharmila.
 School of Computer Science and Engineering, Vellore Institute of Technology,
 Vellore 632014, Tamil Nadu, India.
-Submitted to *Future Generation Computer Systems*.
+Submitted to *Array*.
 
 ## Overview
 
@@ -17,12 +17,24 @@ requires, so a child is not a schedulable object while its parent is still
 running. The information needed to prepare for that child, however, is fixed
 earlier than the child itself. MITOSIS treats the parent's execution interval
 as an *anticipation window* and establishes model residency inside it.
-HORIZON($\gamma$) converts a conformal prediction of the child's model class
-into capacity reservations under an explicit ceiling $B=\lfloor\gamma S\rfloor$
-on speculatively held capacity, so a wrong prediction has a bounded resource
-cost. This repository contains the implementation, the experiment harnesses,
-the raw result files, and the analysis scripts that produce every number and
-figure in the paper.
+The paper asks when this pays, once tasks are already placed where their models
+reside and wrong predictions are charged for. This repository contains the
+implementation, the experiment harnesses, the raw result files, and the scripts
+that produce the numbers and figures of the paper.
+
+## Correction to earlier releases
+
+Releases up to `artifact-v2.0` reported speedups of HORIZON over Belady's MIN of
+1.07, 1.53 and 2.13, and over LRU of 1.06, 1.65 and 2.54, at $\rho$ = 0.25, 1.13
+and 9.69. **These values are withdrawn.** The simulator (`src/mitosis/sim/engine.py`)
+started a child at once even when its model was still loading, so the residual
+setup time was not charged. Wrong predictions were too cheap, and the predictor's
+error rates came from a different workload. With these faults corrected, the
+ratios over LRU on the same workload with 165 workflows are 1.01, 0.97 and 0.95
+(`experiments/e13_corrected_headline`). The old engine and the results of
+`experiments/e6_ablations` and `experiments/e7_scale_sim` are kept unchanged for
+the record. The simulation results of the paper use
+`src/mitosis/sim/residency_engine.py`.
 
 ## Repository structure
 
@@ -32,6 +44,8 @@ src/mitosis/         Implementation: formal model, expansion oracle,
 analysis/            Shared statistical protocol and provenance manifests
 experiments/         One directory per experiment: harness, raw results,
                      manifest, analysis and figure generation
+tests/               Tests of the corrected simulator and the live driver
+infra/live/          Creation and removal of the cluster of the live test
 scripts/             Cloud staging and run helpers (GCP-parameterised)
 configs/             Substrate and workload configuration
 data/traces/         Agent trace corpus (derived: hashes and embeddings)
@@ -72,25 +86,23 @@ text, so they are derived artefacts rather than dataset content.
 outputs and the figure or table it produces, and marks which require cloud
 infrastructure. In summary:
 
-| RQ | What it establishes | Cloud? |
-|---|---|---|
-| RQ1 | Structural entropy and the setup-cost ratio $\rho$ | No (traces included) |
-| RQ2 | **Central result:** HORIZON against Belady's MIN | No |
-| RQ3 | Speculation cap $\gamma$ and oracle miscoverage | No |
-| RQ4 | Expansion Oracle calibration | No |
-| RQ5 | Scale-out | No |
-| RQ6 | Crash injection and semantic keying | No |
-| RQ7 | Live Kubernetes makespan-model fidelity | **Yes** |
+| RQ | Question | Directory | Cloud? |
+|---|---|---|---|
+| RQ1 | Structural entropy and the setup-cost ratio $\rho$ | `e0_plasticity` | No (traces included) |
+| RQ2 | Placement, anticipation and published schedulers | `e15_revision_suite` | No |
+| RQ3 | When anticipation pays | `e15_revision_suite`, `e17_families` | No (recordings included) |
+| RQ4 | Cap, oracle error and cluster size | `e15_revision_suite` | No |
+| RQ5 | Oracle coverage and calibration | `e18_coverage` | No |
+| RQ6 | Effects under crash and retry | `e3_sxo_crash`, `e16_effect_identity` | No |
+| RQ7 | Live execution of branching workflows | `e14_live_branching` | **Yes** to run, no to analyse |
 
-The central claim (RQ2) reproduces without any cloud account:
+The tables of the paper are rebuilt from the committed raw data without a cloud
+account:
 
 ```bash
-python experiments/e6_ablations/paired_analysis.py
+python experiments/e15_revision_suite/tables.py OUTDIR
+python experiments/e14_live_branching/analyze.py experiments/e14_live_branching/results_main OUTDIR OUTDIR
 ```
-
-This reads the committed `raw_results.json` and prints the paired analysis:
-median ratios with bootstrap intervals, the exact sign test, the
-Holm-adjusted values, and the direction counts.
 
 ## Expected outputs
 
@@ -120,10 +132,6 @@ Claude (Anthropic). All code was reviewed by the authors, and every reported
 result is produced by the reproducible pipeline in this repository rather than
 by any assistant. See the manuscript's declarations for the corresponding
 statement.
-
-## Release used by the submitted paper
-
-Tag `fgcs-submission-v1.0`.
 
 ## License
 

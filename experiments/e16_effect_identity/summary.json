@@ -1,0 +1,468 @@
+{
+ "messages": 120,
+ "identical_rewordings": 1,
+ "protocol": [
+  {
+   "identity": "node",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "node",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "exact",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 68,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "simhash4",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 96,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "simhash8",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 117,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "simhash16",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "dedupes",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "dedupes",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "dedupes",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "dedupes",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "plain",
+   "crash": "none",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "plain",
+   "crash": "before_effect",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "plain",
+   "crash": "after_effect",
+   "n": 120,
+   "twice": 120,
+   "never": 0
+  },
+  {
+   "identity": "simhash64",
+   "service": "plain",
+   "crash": "after_record",
+   "n": 120,
+   "twice": 0,
+   "never": 0
+  }
+ ],
+ "keys": [
+  {
+   "identity": "exact",
+   "rewordings": 1200,
+   "missed": 1199,
+   "missed_ci": [
+    0.9952946495204195,
+    0.9998528848395828
+   ],
+   "different": 7140,
+   "merged": 0,
+   "merged_ci": [
+    0.0,
+    0.0005377498851598278
+   ]
+  },
+  {
+   "identity": "simhash4",
+   "rewordings": 1200,
+   "missed": 599,
+   "missed_ci": [
+    0.47092437653063596,
+    0.5274142753318681
+   ],
+   "different": 7140,
+   "merged": 2748,
+   "merged_ci": [
+    0.3736525096729949,
+    0.39621920752745377
+   ]
+  },
+  {
+   "identity": "simhash8",
+   "rewordings": 1200,
+   "missed": 896,
+   "missed_ci": [
+    0.7212982876625016,
+    0.7704607610362642
+   ],
+   "different": 7140,
+   "merged": 1209,
+   "merged_ci": [
+    0.16080674054611677,
+    0.17820435958801842
+   ]
+  },
+  {
+   "identity": "simhash16",
+   "rewordings": 1200,
+   "missed": 1181,
+   "missed_ci": [
+    0.9754026895728868,
+    0.9898405783121904
+   ],
+   "different": 7140,
+   "merged": 31,
+   "merged_ci": [
+    0.0030604800075877733,
+    0.006156073730109885
+   ]
+  },
+  {
+   "identity": "simhash64",
+   "rewordings": 1200,
+   "missed": 1199,
+   "missed_ci": [
+    0.9952946495204195,
+    0.9998528848395828
+   ],
+   "different": 7140,
+   "merged": 0,
+   "merged_ci": [
+    0.0,
+    0.0005377498851598278
+   ]
+  }
+ ],
+ "replanned_new_node_twice": 120
+}

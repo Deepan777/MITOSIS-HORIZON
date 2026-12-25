@@ -1,0 +1,4 @@
+{"out": "pilot", "store": "store", "residency": 2, "slots": 1, "gamma": 0.5,
+ "models": {"smol360m": "smollm2-360m-instruct-q8_0.gguf", "qwen0.5b": "qwen2.5-0.5b-instruct-q4_k_m.gguf", "qwen1.5b": "qwen2.5-1.5b-instruct-q4_k_m.gguf"},
+ "stages": [{"name": "pilot", "reps": 1, "workflows": ["P01", "P02"], "rhos": [1.0, 8.0],
+             "policies": ["reactive", "horizon", "reactive_eft", "horizon_eft"]}]}

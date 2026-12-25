@@ -1,0 +1,17 @@
+{
+  "experiment": "e14_shared_loading",
+  "git_sha": "7274ce39456e205b01ea32520fdc3d21711cd9aa",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "params": {
+    "a": 0.56,
+    "b": 0.39,
+    "seeds": [
+      21000,
+      21399
+    ],
+    "rows": 8400
+  },
+  "extra": {}
+}

@@ -1,7 +1,7 @@
 # Reproducibility
 
-Every number, figure and table in the manuscript, mapped to the script that
-produces it. Simulation and analysis experiments need no cloud account.
+The experiments of the paper, mapped to the scripts that produce them.
+Simulation and analysis need no cloud account.
 
 ## Conventions
 
@@ -13,53 +13,34 @@ produces it. Simulation and analysis experiments need no cloud account.
   figure that has drifted from its data is detectable rather than assumed
   correct.
 
-## RQ map
+## Map
 
-| RQ | Question | Script | Input | Configuration | Seeds | Output | Figure / table | Cloud? |
-|---|---|---|---|---|---|---|---|---|
-| RQ1 | Are expansions plastic, and what is $\rho$? | `experiments/e0_plasticity/analyze_m0_runs.py` | `data/traces/m0-*/**/m0_real.db` | depth cap 3 | n/a | `m0_summary.json` | Table 1, Table 2 | No |
-| RQ2 | **Does anticipation beat optimal eviction?** | `experiments/e6_ablations/run.py` then `paired_analysis.py` | `raw_results.json` | $\gamma=0.5$, $\delta=0.1$, $R=2$, $K=3$, 3 nodes | 0–9, seeds with $<4$ nodes excluded | `paired_analysis.json` | Table 3, Fig. 3 | No |
-| RQ3 | Is the cap load-bearing? | `experiments/e6_ablations/sweep_gamma_delta.py` | `raw_gamma_delta.json` | sweep base $\delta=0.088$ | 0–9 | `raw_gamma_delta.json` | Table 4 | No |
-| RQ4 | Is oracle miscoverage calibrated? | `experiments/e8_eo_calibration/run.py`; `grouped_conformal.py` | `data/traces/**/m0_real.db` | targets 0.05/0.1/0.2/0.3 | split seed 0 | `summary.json`, `grouped_conformal.json` | Table 5, Fig. 4 | No |
-| RQ5 | Does the advantage persist with substrate size? | `experiments/e7_scale_sim/run.py` | generated | 1–24 nodes | 0–9 | `raw_results.json` | Table 6 | No |
-| RQ6 | Are duplicate effects prevented? | `experiments/e3_sxo_crash/run.py`; `analyze_and_plot.py` | generated | 6 crash points, 40 seeds/cell | 0–39 | `summary.json` | Fig. 5, Table 7 | No |
-| RQ7 | Does the makespan model match hardware? | `experiments/e11_hw_crosscheck/run.py` | live cluster | 12 sequences, 24 runs | 0–11 | `raw_results.json` | Fig. 6 | **Yes** |
-| — | Inter-tier emulation calibration | `experiments/e10_netem_live/run.py` | live node | 25/40/65 ms | n/a | `summary.json` | §6.8 text | **Yes** |
-| — | Controller invariants | `experiments/e9_m3_controller/run.py` | live cluster | $\gamma$ cap | n/a | `summary.json` | §6.8 text | **Yes** |
+`TRACES` is `data/traces`, `LIVE` is `experiments/e14_live_branching/results_main`,
+and `OUT`, `FIG`, `TAB` are existing output directories. Seeds are fixed in the scripts.
 
-## Reproducing the central result
+| Paper | Run (raw data, slow) | Analyse (from committed data) | Cloud? |
+|---|---|---|---|
+| Section 6.1 | `e0_plasticity/analyze_m0_runs.py` | same | No |
+| Sections 6.2 to 6.5, Tables 7 to 11, Figs. 3 to 7 | `e15_revision_suite/run.py PART` | `e15_revision_suite/summarise.py`, `tables.py TAB`, `figures.py FIG` | No |
+| Section 6.6, Tables 12 and 13 | `e18_coverage/run.py TRACES`, `features.py TRACES` | `e15_revision_suite/tables.py TAB` | No |
+| Section 6.7 | `e3_sxo_crash/run.py`, `e16_effect_identity/run.py experiments/e17_families/raw` | `e3_sxo_crash/analyze_and_plot.py`, `e16_effect_identity/tables.py TAB` | No |
+| Section 6.8, Table 14, Fig. 8 | `infra/live/cluster_up.sh`, then `e14_live_branching/cluster.py` | `e14_live_branching/analyze.py LIVE FIG TAB` | **Yes** to run |
+| Section 6.8, two further families | `e17_families/agent.py` (on the cluster) | `e17_families/simulate.py experiments/e17_families/raw [--shared]`, `tables.py TAB` | **Yes** to run |
+| Section 6.9, Table 15 | `e14_live_branching/shared_run.py confirm OUT`, `regime OUT` | `e14_live_branching/contention.py LIVE`, `shared_tables.py FIG TAB` | No |
+| Supplement | `e4_replication`, `e5_drift_barriers`, `e10_netem_live`, `e11_hw_crosscheck` | `e15_revision_suite/supplement.py FIG TAB` | e10 and e11: **Yes** to run |
+| Correction of earlier releases | `e13_corrected_headline/run.py` | `e13_corrected_headline/analyze.py` | No |
 
-```bash
-python experiments/e6_ablations/paired_analysis.py
-```
-
-Expected output, from the committed raw data:
-
-```
-regime            rho   n    HOR/Belady [95% CI]  fav   sign_p   holm_p   r_rb  Sig
-gpu_7b           9.69   9       2.13 [1.53,3.70]  9/9   0.0039   0.0117   1.00  YES
-gpu_1p5b         1.13   9       1.53 [1.12,1.71]  9/9   0.0039   0.0117   1.00  YES
-regional_1p5b    0.25   9       1.07 [0.89,1.18]  7/9   0.1797   0.1797   0.47  no
-```
-
-The primary test is the **exact two-sided sign test**: schedulers are
-deterministic functions of the sampled workflow, so no randomisation-test
-justification is available and the sharp null is degenerate. The sign-flip
-permutation and Wilcoxon values are printed alongside as
-stronger-assumption sensitivity checks and are not used for inference.
+Tests: `python -m pytest tests`.
 
 ## Regenerating figures
 
 ```bash
-python experiments/e6_ablations/make_timeline_figure.py    # Fig. 2
-python experiments/e6_ablations/make_baseline_figure.py    # Fig. 3
-python experiments/e8_eo_calibration/analyze_and_plot.py   # Fig. 4
-python experiments/e3_sxo_crash/analyze_and_plot.py        # Fig. 5
-python experiments/e11_hw_crosscheck/analyze_and_plot.py   # Fig. 6
+python experiments/e15_revision_suite/figures.py FIG         # Figs. 3 to 7
+python experiments/e14_live_branching/analyze.py experiments/e14_live_branching/results_main FIG TAB   # Fig. 8
+python experiments/e15_revision_suite/supplement.py FIG TAB  # supplement
 ```
 
-Figure 1 (architecture) is native TikZ in the manuscript source and has no
-generating script.
+Figures 1 and 2 are drawn in the manuscript source.
 
 ## Dataset preparation
 
@@ -89,7 +70,9 @@ and aborts on mismatch rather than producing traces from unverified weights.
 
 ## Cloud experiments
 
-Required only for RQ7 and the two live checks. Set `GCP_PROJECT` and
+Required only to repeat the live measurements. The live test of Section 6.8 ran on three
+`e2-standard-2` workers and one `e2-medium` node, created by `infra/live/cluster_up.sh` with
+`PROJECT` set, and removed by `cluster_down.sh`. For the earlier measurements, set `GCP_PROJECT` and
 `GCS_BUCKET`; the scripts carry these as parameters. The published
 configuration used Google Kubernetes Engine `1.35.6-gke.1710000` in
 `us-central1-a`, with four preemptible node pools (`e2-small`, `e2-medium`,
@@ -101,9 +84,9 @@ qualitative invariants instead.
 
 ## Provenance
 
-`analysis/manifest.py` writes a manifest for every experiment. All committed
-manifests record a clean commit, so each result is attributable to a specific
-state of the code rather than to a state plus unrecorded edits. Where a
+`analysis/manifest.py` writes a manifest for every experiment. The manifests
+of e13 to e18 refer to commits of the development repository, whose files were copied
+here, and several record that the tree held uncommitted changes. Where a
 directory hosts more than one analysis, each writes a separately named
 manifest so no analysis overwrites another's provenance.
 

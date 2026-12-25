@@ -1,0 +1,30 @@
+{
+  "experiment": "e14_live_branching",
+  "git_sha": "892f9d7fe2ea12cca9838b7ecf15a4b54f27653a",
+  "git_dirty": true,
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "params": {
+    "main": 672,
+    "scarce": 240,
+    "concurrency": 96,
+    "large": 96
+  },
+  "extra": {
+    "errors": {
+      "main": [],
+      "scarce": [],
+      "concurrency": [
+        [
+          "K08b|8.0|cost_eft|0",
+          "RuntimeError: AttributeError: 'str' object has no attribute 'get'"
+        ],
+        [
+          "K16b|1.0|cost_eft|0",
+          "RuntimeError: AttributeError: 'str' object has no attribute 'get'"
+        ]
+      ],
+      "large": []
+    }
+  }
+}

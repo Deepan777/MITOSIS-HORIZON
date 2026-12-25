@@ -1,0 +1,51 @@
+{
+ "out": "large_norepack",
+ "store": "store",
+ "residency": 1,
+ "slots": 1,
+ "gamma": 0.5,
+ "models": {
+  "qwen7b": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "qwen1.5b": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "qwen0.5b": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+ },
+ "load_timeout": 600,
+ "model_volume": "5Gi",
+ "rename": {
+  "qwen1.5b": "qwen7b",
+  "qwen0.5b": "qwen1.5b",
+  "smol360m": "qwen0.5b"
+ },
+ "stages": [
+  {
+   "name": "large",
+   "reps": 1,
+   "workflows": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06"
+   ],
+   "rhos": [
+    1.0,
+    8.0
+   ],
+   "policies": [
+    "reactive_eft",
+    "cost_eft",
+    "warm_eft",
+    "declared2_eft"
+   ]
+  }
+ ],
+ "lambda": 0.01,
+ "server_args": " --no-repack"
+}

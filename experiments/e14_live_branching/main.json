@@ -1,0 +1,122 @@
+{
+ "out": "main",
+ "store": "store",
+ "residency": 2,
+ "slots": 1,
+ "gamma": 0.5,
+ "models": {
+  "smol360m": "smollm2-360m-instruct-q8_0.gguf",
+  "qwen0.5b": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "qwen1.5b": "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ },
+ "stages": [
+  {
+   "name": "main",
+   "reps": 2,
+   "workflows": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12"
+   ],
+   "rhos": [
+    1.0,
+    8.0
+   ],
+   "policies": [
+    "reactive",
+    "horizon",
+    "reactive_eft",
+    "horizon_eft",
+    "cost_eft",
+    "warm_eft",
+    "declared2_eft"
+   ]
+  },
+  {
+   "name": "scarce",
+   "reps": 2,
+   "workflows": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "rhos": [
+    1.0,
+    8.0
+   ],
+   "policies": [
+    "reactive_eft",
+    "horizon_eft",
+    "cost_eft",
+    "warm_eft",
+    "declared2_eft"
+   ]
+  },
+  {
+   "name": "concurrency",
+   "reps": 1,
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "draws": 3,
+   "rhos": [
+    1.0,
+    8.0
+   ],
+   "policies": [
+    "reactive_eft",
+    "cost_eft",
+    "warm_eft",
+    "declared2_eft"
+   ]
+  }
+ ],
+ "lambda": 0.01,
+ "alias": {
+  "c00": "smol360m",
+  "c01": "qwen0.5b",
+  "c02": "qwen1.5b",
+  "c03": "smol360m",
+  "c04": "qwen0.5b",
+  "c05": "qwen1.5b",
+  "c06": "smol360m",
+  "c07": "qwen0.5b",
+  "c08": "qwen1.5b",
+  "c09": "smol360m",
+  "c10": "qwen0.5b",
+  "c11": "qwen1.5b"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "run": "hotpot-0048-604f56cd",
+ "zeta": 14.15104304640197,
+ "p_bar": 12.523046943718558,
+ "reactive": {
+  "makespan": 36.56627133068846,
+  "opened": 0,
+  "promoted": 0,
+  "wasted_slot_s": 0.0,
+  "tasks": {
+   "0": {
+    "node": 0,
+    "ready": 0.0,
+    "promoted": false,
+    "cold": true,
+    "start": 14.15
+   },
+   "1": {
+    "node": 1,
+    "ready": 17.05,
+    "promoted": false,
+    "cold": true,
+    "start": 31.2
+   },
+   "3": {
+    "node": 2,
+    "ready": 17.05,
+    "promoted": false,
+    "cold": true,
+    "start": 31.2
+   },
+   "2": {
+    "node": 0,
+    "ready": 33.25,
+    "promoted": false,
+    "cold": false,
+    "start": 33.25
+   },
+   "4": {
+    "node": 0,
+    "ready": 33.94,
+    "promoted": false,
+    "cold": false,
+    "start": 33.94
+   },
+   "5": {
+    "node": 2,
+    "ready": 36.52,
+    "promoted": false,
+    "cold": false,
+    "start": 36.52
+   }
+  }
+ },
+ "HORIZON(gamma)": {
+  "makespan": 33.66961481747435,
+  "opened": 2,
+  "promoted": 2,
+  "wasted_slot_s": 0.0,
+  "tasks": {
+   "0": {
+    "node": 0,
+    "ready": 0.0,
+    "promoted": false,
+    "cold": true,
+    "start": 14.15
+   },
+   "1": {
+    "node": 1,
+    "ready": 17.05,
+    "promoted": true,
+    "cold": false,
+    "start": 28.3
+   },
+   "3": {
+    "node": 1,
+    "ready": 17.05,
+    "promoted": true,
+    "cold": false,
+    "start": 28.3
+   },
+   "2": {
+    "node": 0,
+    "ready": 30.35,
+    "promoted": false,
+    "cold": false,
+    "start": 30.35
+   },
+   "4": {
+    "node": 0,
+    "ready": 31.04,
+    "promoted": false,
+    "cold": false,
+    "start": 31.04
+   },
+   "5": {
+    "node": 2,
+    "ready": 33.62,
+    "promoted": false,
+    "cold": false,
+    "start": 33.62
+   }
+  }
+ },
+ "warm pool": {
+  "makespan": 22.415228284286492,
+  "opened": 0,
+  "promoted": 0,
+  "wasted_slot_s": 0.0,
+  "tasks": {
+   "0": {
+    "node": 0,
+    "ready": 0.0,
+    "promoted": false,
+    "cold": true,
+    "start": 14.15
+   },
+   "1": {
+    "node": 1,
+    "ready": 17.05,
+    "promoted": false,
+    "cold": false,
+    "start": 17.05
+   },
+   "3": {
+    "node": 2,
+    "ready": 17.05,
+    "promoted": false,
+    "cold": false,
+    "start": 17.05
+   },
+   "2": {
+    "node": 0,
+    "ready": 19.1,
+    "promoted": false,
+    "cold": false,
+    "start": 19.1
+   },
+   "4": {
+    "node": 0,
+    "ready": 19.79,
+    "promoted": false,
+    "cold": false,
+    "start": 19.79
+   },
+   "5": {
+    "node": 2,
+    "ready": 22.37,
+    "promoted": false,
+    "cold": false,
+    "start": 22.37
+   }
+  }
+ }
+}

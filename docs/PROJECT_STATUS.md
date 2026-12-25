@@ -1,5 +1,8 @@
 # Project status (update this file as work progresses -- it is the source of truth)
 
+> **Superseded.** This is a development record from before the simulator was corrected.
+> Its makespan ratios are withdrawn; see "Correction to earlier releases" in `README.md`.
+
 Last updated: 2026-08-19 -- first session with real GCP access.
 
 ## Done, real, tested ($0 GCP cost)
