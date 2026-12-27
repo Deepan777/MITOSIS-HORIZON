@@ -3,7 +3,7 @@
 **Both conjuncts are satisfied, measured on real agent traces against real
 open-weight models on real GCP hardware.** Verdict, summary and figure
 regenerate from raw traces via
-`experiments/e0_plasticity/analyze_m0_runs.py` (CLAUDE.md rule 9).
+`experiments/e0_plasticity/analyze_m0_runs.py`.
 
 | Conjunct | Threshold | Measured | Verdict |
 |---|---|---|---|
@@ -187,5 +187,5 @@ The H2 half cannot be answered on CPU tiers at all. Testing it needs the GPU
 validation session already budgeted in `docs/cost_model.md` sec 7: a 7B model
 via vLLM on a T4 Spot node, where serving is ~10-50x faster (p_bar drops to
 single-digit seconds) while zeta stays large. That is the one configuration in
-this project's budget where zeta/p_bar > 5 is plausible -- and it is a human
-go-ahead item under CLAUDE.md golden rule 3.
+this project's budget where zeta/p_bar > 5 is plausible -- and it needs human
+go-ahead.

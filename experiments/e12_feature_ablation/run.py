@@ -5,8 +5,7 @@ conditioning features.
 Why this exists. The deployed oracle conditions on (role, model_class, depth).
 That choice was stated but never justified: nothing in the paper showed what
 each feature contributes, so a reader could not tell whether the key was
-designed or merely assumed. Reviewers of the first submission raised exactly
-this. This experiment measures it.
+designed or merely assumed. This experiment measures it.
 
 What it varies and what it holds fixed. Only the context key changes. The same
 corpus, the same workflow-level split, the same conformal calibration and the

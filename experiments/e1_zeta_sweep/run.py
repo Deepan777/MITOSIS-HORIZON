@@ -28,7 +28,7 @@ from mitosis.sim.workload import sample_workflow
 OUT_DIR = Path(__file__).resolve().parent
 RATIOS = [0.1, 1.0, 5.0, 10.0, 25.0]
 K_VALUES = [2, 3, 5]
-SEEDS = list(range(15))  # >= 10 seeds per CLAUDE.md rule 7
+SEEDS = list(range(15))  # >= 10 seeds
 N_SUBSTRATE_NODES = 3
 RESIDENCY_CAPACITY = 2
 

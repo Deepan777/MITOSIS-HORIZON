@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the M2 Expansion-Oracle calibration figure from summary.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 Reads summary.json because that IS this experiment's data artefact: run.py
 emits one row per operating point rather than per-prediction records. Noted

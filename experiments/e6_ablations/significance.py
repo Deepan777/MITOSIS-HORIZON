@@ -7,9 +7,8 @@ statistical machinery from analysis/stats.py to it.
 
 WHY THIS EXISTS. Bootstrap confidence intervals, Mann-Whitney U, Cliff's delta
 and Holm-Bonferroni were implemented and applied in e1 and e2 but never to the
-headline comparison, which reported bare medians. A reviewer is entitled to ask
-whether a 2.54x median over 9 seeds is distinguishable from noise, and "we did
-not test" is a weaker answer than a test that already had the data to run on.
+headline comparison, which reported bare medians. This script tests
+whether a 2.54x median over 9 seeds is distinguishable from noise.
 
 THE COMPARISON THAT MATTERS is HORIZON against Belady's MIN, not against the
 structure-oblivious baseline. Beating an ordinary cache is unsurprising;

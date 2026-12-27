@@ -2,7 +2,7 @@
 #
 # THESE ARE EMULATED, NOT MEASURED. Say so wherever they appear.
 #
-# CLAUDE.md golden rule 1 pins this project to ONE zonal cluster in
+# This project is pinned to ONE zonal cluster in
 # us-central1-a, where real node-to-node latency is ~0.1ms. A genuine
 # edge-regional-cloud continuum has latencies three orders of magnitude
 # larger, so the tier separation this project needs does not physically

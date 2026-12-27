@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the E12 feature-ablation figure from raw_results.json (rule 9).
+"""Renders the E12 feature-ablation figure from raw_results.json.
 
 The figure plots prediction-set size, not coverage. Every feature subset meets
 its coverage target -- that is what conformal calibration guarantees, and it is

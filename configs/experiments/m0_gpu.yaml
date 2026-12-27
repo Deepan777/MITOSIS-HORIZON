@@ -1,4 +1,4 @@
-# M0 GPU validation session (docs/cost_model.md sec 7, CLAUDE.md golden rule 3).
+# M0 GPU validation session (docs/cost_model.md sec 7).
 #
 # PURPOSE, precisely: the 2026-08-25 edge run measured zeta/p_bar <= 0.96 and
 # FAILED the gate's second conjunct. The diagnosis was that p_bar is floored by

@@ -200,7 +200,7 @@ PREEMPTIBLE_NVIDIA_T4_GPUS quota is 1, so no quota-increase request was needed.
   real zeta, run the harness, upload results. GCS with upstream fallback.
 - `infra/k8s/m0-job.yaml.tmpl`, `scripts/run_m0_tier.sh`, `cloudbuild*.yaml`.
 - `scripts/package_run_bundle.py` -- stamps git SHA into the shipped bundle,
-  because run machines are not git checkouts and rule 7 would otherwise
+  because run machines are not git checkouts and the manifest would otherwise
   silently record a blank provenance field.
 
 ## Not done -- needs real GCP access (see docs/M0_STATUS.md for why)
@@ -242,7 +242,7 @@ PREEMPTIBLE_NVIDIA_T4_GPUS quota is 1, so no quota-increase request was needed.
 ## Session 2026-08-27 -- M3, M5 and M7 closed; every figure now regenerates
 
 This session closed the three items `paper/RESULTS.md` listed as not done, and
-filled the golden-rule-9 gap. Total GCP spend for the session was well under
+filled the figure-regeneration gap. Total GCP spend for the session was well under
 $1; the only new resource was a temporary scale-up of the EXISTING regional
 node pool (already in `docs/service_map.md`).
 
@@ -281,13 +281,13 @@ node pool (already in `docs/service_map.md`).
   **3.37x speedup for HORIZON**. Sequences with any failed completion are now
   excluded from every statistic, and the exclusion count is always reported.
 
-### Golden rule 9 is now enforced, not just stated
+### Figure regeneration is now enforced, not just stated
 - Five experiments (e3, e4, e5, e7, e8) had raw data but no figure. All five
   now have `analyze_and_plot.py`, plus a sixth for e11.
 - `scripts/regenerate_figures.py` discovers and runs every one;
   `--check` verifies each committed figure still rebuilds byte-identically.
   `make figures` / `make figures-check` call it. The old target named only
-  e1 and e2, so six experiments sat outside the rule-9 loop entirely.
+  e1 and e2, so six experiments sat outside that loop entirely.
 - Every generated figure reproduces the numbers already in RESULTS.md.
 
 ### A third model class was staged
@@ -299,7 +299,7 @@ would have been degenerate.
 ### Still open
 1. ~~**CDP**~~ -- RESOLVED 2026-08-27 by removal. No specification existed
    anywhere in the repo, so the empty package was deleted and the acronym
-   dropped from CLAUDE.md's vocabulary rather than a meaning being invented
+   dropped from the project vocabulary rather than a meaning being invented
    for it. MITOSIS as evaluated has FIVE components. See THREATS #15.
 2. **The manuscript** -- RESULTS.md has every number and every figure; the
    paper prose (abstract, intro, related work, method, discussion) is unwritten.

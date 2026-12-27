@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerates the M8 scale-out figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
-THE FIGURE EXISTS TO ANSWER ONE OBJECTION, and the caption should say so:
-"your speedup is an artefact of a tiny cluster whose cache stays hot". If that
+THE FIGURE TESTS ONE ALTERNATIVE EXPLANATION, and the caption should say so:
+that the speedup is an artefact of a tiny cluster whose cache stays hot. If that
 were true the advantage would decay toward 1.0 as nodes are added, because a
 structure-oblivious scheduler gets more places to put work and thrashes its
 per-node residency less. So the falsifiable prediction is a DECAYING curve,
@@ -15,7 +15,7 @@ and the claim being made here is about a trend.
 
 The horizontal reference at 1.0 is the "no advantage" line; the dashed
 reference at the 1-node value is what a pure hot-cache effect would decay
-toward. QUALITATIVE validation in the sense of rule 11 -- direction, not a
+toward. QUALITATIVE validation -- direction, not a
 fitted constant.
 """
 from __future__ import annotations

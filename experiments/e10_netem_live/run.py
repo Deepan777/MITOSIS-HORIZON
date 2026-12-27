@@ -11,7 +11,7 @@ assumption rather than an instrument.
 WHAT THIS ESTABLISHES, precisely: that each declared link latency can be
 realised on this infrastructure, and with what calibration error. It does NOT
 turn the emulated latencies into measurements of a real edge-regional-cloud
-continuum -- golden rule 1 pins this project to one zone, and no amount of
+continuum -- this project is pinned to one zone, and no amount of
 netem changes where the machines are. The profile stays `source: emulated`
 and e4's results stay policy validation. See docs/METHODOLOGY.md sec 1.
 

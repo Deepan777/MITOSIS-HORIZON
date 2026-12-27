@@ -15,7 +15,7 @@ instrument that produced the paper's headline agrees with hardware. So the
 figure of merit here is the discrepancy between predicted and measured
 speedup, not the speedup itself.
 
-BOTH POLICIES ARE IMPLEMENTED PROPERLY (golden rule 10). The baseline is
+BOTH POLICIES ARE IMPLEMENTED PROPERLY. The baseline is
 genuine LRU residency with real eviction, not a straw man that reloads on
 every task. It keeps up to `capacity` models resident and evicts least-
 recently-used, which is the strongest simple policy available without
@@ -403,8 +403,7 @@ def main() -> None:
     # did not perform the work its elapsed time is supposed to measure, so its
     # makespan times failed HTTP requests instead of scheduling. Including such
     # a run once produced a "3.37x speedup" that was purely a reactive arm in
-    # which every completion had failed -- exactly the fabricated measurement
-    # golden rule 6 forbids.
+    # which every completion had failed.
     valid_rows = [r for r in rows if r["valid"]]
     excluded = [r for r in rows if not r["valid"]]
     if excluded:

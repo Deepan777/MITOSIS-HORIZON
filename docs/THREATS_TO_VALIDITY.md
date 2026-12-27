@@ -34,8 +34,8 @@ Write entries here AS issues are found, not retroactively at submission time.
    (recursive) anticipation is future work for the real M3 ARB.
 4. **`scl/semantic_key.py` is exact-match, not LSH-over-embeddings.** Safe
    (never over-collides) but doesn't yet test the sigma-radius / key-radius
-   coupling that Theorem 3's induction depends on. See CLAUDE.md's
-   "known, deliberate simplifications".
+   coupling that Theorem 3's induction depends on. This is a known,
+   deliberate simplification.
 5. **CPU energy will be *estimated* (TDP-scaled utilisation model), not
    measured** -- RAPL/MSR is not accessible inside GCE VMs. GPU energy, if
    the optional GPU tier is ever enabled, is measured via NVML. Every energy
@@ -165,12 +165,11 @@ Write entries here AS issues are found, not retroactively at submission time.
 
     Now excluded by rule: a sequence contributes to no statistic unless every
     completion in BOTH arms succeeded, and the count of excluded sequences is
-    reported alongside every result. This is golden rule 6 applied to timing
-    rather than to values -- a run that did not do the work has no makespan,
+    reported alongside every result. A run that did not do the work has no makespan,
     rather than a large one.
 
 15. **A named architecture component, CDP, was removed rather than invented.**
-    The original scaffold listed six components in CLAUDE.md's vocabulary --
+    The original scaffold listed six components in its vocabulary --
     EO, ARB, SCL, VDE, CDP, RAC -- and created a package directory for each.
     Five of them have implemented modules whose docstrings cite the Definition
     or Milestone they realise. CDP had none: an exhaustive search of the

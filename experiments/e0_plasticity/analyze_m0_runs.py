@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turns raw M0 run directories into the gate verdict, summary.json and figure
-(M0 sec 0.7). Regenerates entirely from raw data -- CLAUDE.md rule 9.
+(M0 sec 0.7). Regenerates entirely from raw data.
 
 The M0 gate is a CONJUNCTION and this script reports it as one:
 
@@ -53,7 +53,7 @@ def load_run(run_dir: Path) -> dict | None:
     if any(r[10] for r in rows):
         raise SystemExit(
             f"{db} contains is_synthetic=1 records. A gate verdict must never be "
-            "computed over synthetic data (CLAUDE.md rule 6)."
+            "computed over synthetic data."
         )
     zeta = json.loads((run_dir / "zeta_measured.json").read_text()) if (run_dir / "zeta_measured.json").exists() else {}
     manifest = json.loads((run_dir / "manifest.json").read_text()) if (run_dir / "manifest.json").exists() else {}

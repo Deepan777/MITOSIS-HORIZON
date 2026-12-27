@@ -15,7 +15,7 @@ of the (model size, hardware) PAIR, and only one of the three configurations
 sits in the regime Theorem 1 targets. An evaluation that quoted only the
 favourable point would be describing a best case as if it were typical.
 
-BASELINE FAIRNESS (CLAUDE.md golden rule 10). BeladyOptimalCache is
+BASELINE FAIRNESS. BeladyOptimalCache is
 clairvoyant and is expected to be hard to beat; it is included precisely
 because it can beat HORIZON. If HORIZON beats LRU/FIFO/LFU but not Belady,
 the honest reading is that the gain is available to any sufficiently good

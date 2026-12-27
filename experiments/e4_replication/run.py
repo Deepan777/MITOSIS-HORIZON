@@ -6,8 +6,8 @@ the continuum, and which tiers a latency-optimal policy actually selects.
 
 EVERY LATENCY HERE IS EMULATED. configs/netem_profiles.yaml declares
 `source: emulated`, `vde/placement.py` refuses to load a profile claiming
-otherwise, and docs/METHODOLOGY.md sec 1 explains why: golden rule 1 pins this
-project to one zone where real node-to-node latency is ~0.1ms, three orders of
+otherwise, and docs/METHODOLOGY.md sec 1 explains why: this
+project is pinned to one zone where real node-to-node latency is ~0.1ms, three orders of
 magnitude below a real continuum. This experiment therefore validates POLICY
 (which tiers get chosen, and how the budget/latency curve bends), never
 absolute latency on real hardware.

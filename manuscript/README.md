@@ -32,7 +32,7 @@ pipeline; `REPRODUCIBILITY.md` maps each to the script that regenerates it.
 
 `abbreviations.yml` is the single source of truth for every abbreviation used
 in the paper. `tables/abbreviations.tex` (the paper's Table 1) and the acronym
-checks in `scripts/validate_fgcs_submission.py` are both verified against it.
+checks in `scripts/validate_submission.py` are both verified against it.
 
 The map also records what was deliberately **not** abbreviated. Terms used
 only once are spelled out instead, and the `removed:` section names each one
@@ -41,7 +41,7 @@ with its reason.
 ## Validating the manuscript
 
 ```bash
-python scripts/validate_fgcs_submission.py
+python scripts/validate_submission.py
 ```
 
 Checks page count, abstract length, keyword count, placeholder text,

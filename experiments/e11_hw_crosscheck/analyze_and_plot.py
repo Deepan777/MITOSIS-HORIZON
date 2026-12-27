@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the M7 hardware cross-check figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 WHAT THIS FIGURE IS FOR, and it is not a speedup plot. Every other performance
 result in this project comes from `sim/engine.py`. The question a cross-check

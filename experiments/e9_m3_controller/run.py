@@ -26,7 +26,7 @@ output states it per row.
     new assumption. It is labelled `derived` in the output all the same.
 
 Cost: a handful of short-lived Pods on a node that is already running. Well
-under $0.05. cost_guard is still run first, per golden rule 4.
+under $0.05. cost_guard is still run first.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def wait_ready(ctl: PrewarmController, backend: K8sPrewarmBackend,
     """Poll to Ready. Returns (warmup_s or None, last diagnostic).
 
     None on timeout, never a sentinel duration: a Pod that never warmed did
-    not warm slowly, it produced no measurement (golden rule 6).
+    not warm slowly, it produced no measurement.
     """
     t0, last = time.monotonic(), ""
     while time.monotonic() - t0 < timeout:

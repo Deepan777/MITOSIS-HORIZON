@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the M4 / SXO crash-safety figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 THE PROBLEM WITH THIS RESULT IS THAT IT IS A ZERO. "No duplicated irrevocable
 effect in 1,920 crash injections" is the claim, and a bar chart of zeros is

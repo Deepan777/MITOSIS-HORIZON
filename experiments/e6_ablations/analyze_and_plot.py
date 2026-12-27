@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the M6/M7 baseline-comparison figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 The figure's claim, stated precisely so the caption can be checked against it:
 HORIZON's advantage over a structure-oblivious scheduler GROWS with the
@@ -10,7 +10,7 @@ substantive one -- Belady is the best any EVICTION policy can do, so beating
 it cannot be explained by better caching and has to come from anticipation
 hiding zeta behind a parent's service time.
 
-This is QUALITATIVE validation in the sense of CLAUDE.md rule 11: it tests the
+This is QUALITATIVE validation: it tests the
 predicted direction and ordering, not a fitted constant.
 """
 from __future__ import annotations

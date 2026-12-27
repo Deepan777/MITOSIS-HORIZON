@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FGCS Full Length Article submission validator.
+"""Manuscript submission validator.
 
 Hard requirements, each of which fails the build:
   * PDF page count <= 18
@@ -15,7 +15,7 @@ Hard requirements, each of which fails the build:
     the proper-name allow-list, or a caption definition
 
 Usage:
-    python scripts/validate_fgcs_submission.py [manuscript_basename]
+    python scripts/validate_submission.py [manuscript_basename]
 
 Exits non-zero if any hard requirement fails.
 """
@@ -26,8 +26,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "FGCS_MITOSIS_FINAL"
-BASE = sys.argv[1] if len(sys.argv) > 1 else "FGCS_MITOSIS_SUBMISSION_READY"
+ROOT = Path(__file__).resolve().parents[1] / "manuscript"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "manuscript"
 
 PAGE_LIMIT = 18
 ABSTRACT_LIMIT = 250
@@ -118,7 +118,7 @@ def load_abbrev_map(path: Path) -> dict[str, object]:
     return data
 
 
-print(f"FGCS submission validation: {BASE}\n")
+print(f"Submission validation: {BASE}\n")
 
 tex_path = ROOT / f"{BASE}.tex"
 pdf_path = ROOT / f"{BASE}.pdf"

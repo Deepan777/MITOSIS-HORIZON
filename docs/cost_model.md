@@ -29,13 +29,13 @@ this project on 2026-08-19 before the first experiment ran:
    guarding a $57 cap and actually been guarding a Rs.57 one.
 
 **Resolution: everything is account-native. No exchange rate is applied
-anywhere in this project.** The cap is **Rs.5,000** (the `~Rs.5,000` figure
-CLAUDE.md already quotes alongside US$57), the Terraform budget is
+anywhere in this project.** The cap is **Rs.5,000** (`~Rs.5,000`,
+alongside US$57), the Terraform budget is
 `monthly_budget_amount = 5000` / `budget_currency_code = "INR"`, and
 `cost_guard.py` takes `--cap 5000 --currency INR` and **verifies the export's
 own `currency` column matches, aborting on mismatch rather than converting**.
-An assumed FX rate is precisely the sort of plausible-looking number CLAUDE.md
-rule 6 forbids, so there isn't one.
+An assumed FX rate would be a plausible-looking number that nobody measured, so
+there isn't one.
 
 USD figures below are retained as the original planning estimates and are
 useful for reasoning about GCP list prices, which Google publishes in USD.
@@ -54,7 +54,7 @@ Treat them as indicative; the enforced cap is the INR one.
 | Same-region GCS↔GCE traffic | free | model weight pulls, IF bucket and nodes are both `us-central1` |
 
 **The single biggest cost lever is staying in one region.** Every service map
-entry in `CLAUDE.md` is `us-central1` for exactly this reason — cross-region
+entry is `us-central1` for exactly this reason — cross-region
 egress is the classic way a small project silently burns its budget.
 
 ## 2. Compute — Spot node-pool hours, by milestone
@@ -210,12 +210,12 @@ budget far faster than any CPU tier -- see the operational note in §7.
 ## 7. GPU validation session (single, bounded, opt-in)
 
 Billing is confirmed off the free-trial restriction that used to forbid GPU
-attachment outright, so GPU is now genuinely usable -- but golden rule 3 in
-`CLAUDE.md` keeps it as a small, deliberate carve-out inside the *same* $57
-cap, not a reason to widen scope. This section is what that rule points to.
+attachment outright, so GPU is now genuinely usable -- but it is
+kept as a small, deliberate carve-out inside the *same* $57 cap, not a reason to
+widen scope.
 
 **Trigger:** `terraform apply -var enable_gpu_pool=true`, plus explicit human
-go-ahead (this is one of the "stop and ask" items in `CLAUDE.md`). Not part
+go-ahead. Not part
 of the automated M7 matrix -- it is run once, by hand, deliberately.
 
 **What it validates, and nothing more:** that HORIZON's anticipatory
@@ -235,7 +235,7 @@ added scientific evidence.
 | Model | one 7B open-weight model via vLLM, quantized (e.g. AWQ/int4) to fit the T4's 16GB |
 | Model egress | ~$0 if pulled once into the same-region `us-central1` bucket first (§1), then served from there |
 | **Est. session cost** | **$0.30–0.60** compute, +$0–0.10 incidental |
-| **Projected total with restart/debugging margin** | **under $2 — comfortably under the "$5" ceiling in CLAUDE.md golden rule 3** |
+| **Projected total with restart/debugging margin** | **under $2 — comfortably under the "$5" ceiling** |
 
 **Operational notes -- read before running this session:**
 
@@ -250,10 +250,9 @@ added scientific evidence.
    treat this one session as higher-variance than everything else in this
    document.
 3. If actual post-session billing exceeds $5, stop and tell the human before
-   running it again -- this is the existing "any run projected > $3" rule in
-   `CLAUDE.md`, applied explicitly here because GPU is new and unproven in
+   running it again -- this is the existing "any run projected > $3" rule,
+   applied explicitly here because GPU is new and unproven in
    this project.
 4. This session's results get their own manifest and an explicit note in
-   `docs/PROJECT_STATUS.md` and `docs/THREATS_TO_VALIDITY.md` (golden rules 7
-   and the "update as you go" rule) -- one real GPU data point should never
+   `docs/PROJECT_STATUS.md` and `docs/THREATS_TO_VALIDITY.md` -- one real GPU data point should never
    be silently generalized into "GPU-validated" claims about the full matrix.

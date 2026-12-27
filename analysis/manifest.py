@@ -1,4 +1,4 @@
-"""Manifest writer -- CLAUDE.md rule 7: every real experiment writes one
+"""Manifest writer: every real experiment writes one
 alongside its raw_results.json. Captures enough to answer "can this be
 reproduced and does the environment match" without any network calls.
 """
@@ -25,7 +25,7 @@ def git_sha() -> str:
 # makes `git_dirty` unusable in practice: writing one experiment's manifest
 # dirties the tree for every experiment that runs after it in the same batch,
 # so a clean checkout re-running every experiment would mark all but the first
-# as dirty. What rule 7 needs to record is the provenance of the SOURCE.
+# as dirty. What the manifest needs to record is the provenance of the SOURCE.
 _GENERATED_SUFFIXES = ("manifest.json", "raw_results.json", "summary.json",
                        "figure_summary.json", ".png", ".pdf")
 
@@ -61,7 +61,7 @@ def git_dirty() -> bool:
 
 def write_manifest(out_dir: Path, *, experiment: str, params: dict,
                    extra: dict | None = None, filename: str = "manifest.json") -> Path:
-    """Write a rule-7 manifest.
+    """Write a manifest.
 
     `filename` exists because a directory may host more than one analysis.
     experiments/e6_ablations/ holds three scripts -- the ablation itself, the

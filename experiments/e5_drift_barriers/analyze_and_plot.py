@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the canonicalisation-barrier figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 WHAT THE FIGURE HAS TO SHOW. The semantic key has two failure directions and
 they are NOT symmetric:

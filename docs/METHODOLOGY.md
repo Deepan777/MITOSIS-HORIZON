@@ -1,11 +1,10 @@
 # Methodology disclosures
 
-Everything in this file is a limitation that must appear in the paper. It
-exists so no reviewer discovers any of it for the first time in the results.
+Everything in this file is a limitation that must appear in the paper.
 
 ## 1. Inter-tier latency is EMULATED, not measured
 
-CLAUDE.md golden rule 1 pins this project to **one zonal GKE cluster in
+This project is pinned to **one zonal GKE cluster in
 `us-central1-a`**, where real node-to-node latency is ~0.1ms. A genuine
 edge-regional-cloud continuum differs by three orders of magnitude, so the
 tier separation the architecture is about does not physically exist in this

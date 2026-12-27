@@ -28,8 +28,8 @@ structure-oblivious scheduling is Omega(min(k, zeta/p_bar))-competitive, and
 
 Running M7 on CPU tiers means running at zeta/p_bar ~ 0.25-2.4, where the
 predicted advantage is at or near noise. It would produce a null result that
-says nothing about the theory, and any reviewer who reads E1 would ask why the
-evaluation was run outside the regime the theorem is about.
+says nothing about the theory, because the evaluation would lie outside the
+regime the theorem is about.
 
 **Decision (approved): M7's headline matrix runs on the GPU tier (7B,
 zeta/p_bar = 9.69). The CPU tiers are retained as a deliberate LOW-zeta/p_bar
@@ -37,7 +37,7 @@ contrast arm.** The contrast is a feature, not a concession: the theory
 predicts both where the method helps and where it does not, and showing both
 is stronger evidence than showing only the favourable case.
 
-This overrides CLAUDE.md golden rule 3's "do not use GPU for M7" with explicit
+This overrides the earlier "do not use GPU for M7" decision with explicit
 human approval. Projected additional GPU spend ~USD 7.50 (~50 GPU-hours at
 Spot rates), against ~USD 56 of remaining headroom.
 
@@ -75,7 +75,7 @@ Deploy Postgres in-cluster, repoint `scl/commit_log.py`, re-run the existing
 no test expectation should change. Cost < USD 1. Risk low. Best
 effort-to-credibility ratio available.
 
-### M6 -- Baselines (golden rule 10: equal engineering effort)
+### M6 -- Baselines (equal engineering effort)
 `sim/schedulers.py` already has StructureObliviousLRU, PrewarmAllOracle and
 HorizonScheduler. Needs real-system baselines: default kube-scheduler, LRU
 model cache, static prewarm, reactive autoscaling. Shares M7's runs.
@@ -87,7 +87,7 @@ the same mechanism, far less invasive, and testable without displacing
 kube-scheduler. Cost ~USD 1-2. **Highest risk of any milestone.**
 
 ### M5 -- VDE cross-tier replication
-Needs real inter-tier latency, but golden rule 1 pins the project to one zone
+Needs real inter-tier latency, but the project is pinned to one zone
 (~0.1ms node-to-node). THREATS_TO_VALIDITY #6 already commits to emulating WAN
 latency with `tc netem` and saying so plainly in the paper.
 **Decision (approved): emulation, stated as such.** Cost ~USD 1.

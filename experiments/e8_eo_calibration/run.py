@@ -87,11 +87,11 @@ def main() -> None:
     (out / "summary.json").write_text(json.dumps(manifest, indent=1))
     print(f"\nwrote {out / 'summary.json'}")
 
-    # Rule 7 proper. summary.json carries this experiment's own provenance
+    # summary.json carries this experiment's own provenance
     # fields, but it predates analysis/manifest.py and so recorded no
     # git_dirty, python_version or platform -- and e8 was the one experiment
-    # in the repo with no manifest.json at all, which is exactly the gap rule 7
-    # exists to close.
+    # in the repo with no manifest.json at all, which is exactly the gap
+    # this closes.
     write_manifest(out, experiment="e8_eo_calibration",
                    params={"seed": args.seed,
                            "deltas": [float(x) for x in args.deltas.split(",")],

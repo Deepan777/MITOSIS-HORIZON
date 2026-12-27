@@ -1,7 +1,6 @@
 # Service map -- the ONLY GCP services this project may use
 
-Any resource outside this list requires stopping and asking the human first
-(CLAUDE.md "Stop and ask" section).
+Any resource outside this list requires stopping and asking the human first.
 
 | Service | Scope | Why |
 |---|---|---|

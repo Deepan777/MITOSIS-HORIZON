@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the M5 / VDE replica-placement figure from raw_results.json
-(CLAUDE.md rule 9 -- no manual figure edits).
+(no manual figure edits).
 
 EVERY LATENCY IN THIS FIGURE IS EMULATED. The axis label and the caption both
 say so, because a reader who skims will otherwise take these milliseconds for

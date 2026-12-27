@@ -13,7 +13,7 @@ Run at the zeta/p_bar MEASURED in M0 for the 7B on a T4 (9.69), i.e. inside
 the regime where the mechanism is supposed to matter. Running a scale study
 at zeta/p_bar = 0.25 would show nothing scaling because nothing is happening.
 
-Pure simulation, $0 (CLAUDE.md: M8 is explicitly no-GCP).
+Pure simulation, $0 (M8 is explicitly no-GCP).
 """
 from __future__ import annotations
 

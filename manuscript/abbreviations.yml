@@ -1,7 +1,7 @@
 # Canonical abbreviation map for the MITOSIS manuscript.
 #
 # This file is the single source of truth. tables/abbreviations.tex and the
-# acronym checks in scripts/validate_fgcs_submission.py are both verified
+# acronym checks in scripts/validate_submission.py are both verified
 # against it.
 #
 # MEMBERSHIP RULE. An abbreviation belongs here only if it is used more than

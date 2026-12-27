@@ -27,7 +27,7 @@ run:
   families: []            # empty = both GSM8K and HotpotQA
 
 # sha256 values are MEASURED from the staged files (models/SHA256SUMS in the
-# bucket), not copied from a model card -- golden rule 7.
+# bucket), not copied from a model card.
 models:
   - class: qwen2.5-0.5b-instruct-q4_k_m
     gguf: qwen2.5-0.5b-instruct-q4_k_m.gguf
