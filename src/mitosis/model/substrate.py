@@ -55,8 +55,8 @@ class ContinuumSubstrate:
         self.nodes[node.node_id] = node
 
     def set_zeta(self, node_id: str, model_class: str, seconds: float, *, source: str) -> None:
-        """`source` must be 'measured' or 'estimated' (never silently omitted —
-        see CLAUDE.md rule 8, applied here to setup cost as well as energy).
+        """`source` must be 'measured' or 'estimated' (never silently omitted;
+        this applies to setup cost as well as energy).
         """
         if source not in ("measured", "estimated"):
             raise ValueError("source must be 'measured' or 'estimated'")

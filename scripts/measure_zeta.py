@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""THE most important script in this repo (see CLAUDE.md's "one number that
-matters"). Measures REAL model-load setup cost zeta(node, model) and mean
+"""THE most important script in this repo. Measures REAL model-load setup cost zeta(node, model) and mean
 service time p_bar on whatever machine it's run on, and writes the results
 to configs/models.yaml with source="measured" -- never a guess.
 

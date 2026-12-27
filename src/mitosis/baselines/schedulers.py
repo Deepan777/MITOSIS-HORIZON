@@ -1,7 +1,6 @@
 """Baseline schedulers for M6.
 
-CLAUDE.md golden rule 10: "Baselines get equal engineering effort. No straw
-men." That rule is easy to state and easy to violate by accident, so the
+Baselines get equal engineering effort, with no straw men. That rule is easy to state and easy to violate by accident, so the
 concrete commitments here are:
 
   * Every baseline uses the SAME placement helper as HORIZON's fallback lane,
@@ -165,7 +164,7 @@ class BeladyOptimalCache(_CacheSchedulerBase):
     therefore the hardest baseline in the set. It is not implementable in
     practice (it requires the future), and it must always be reported as an
     oracle bound, never as a competing practical system -- the same discipline
-    CLAUDE.md already demands for PrewarmAllOracle.
+    applies to PrewarmAllOracle.
 
     `future` is the remaining sequence of model classes, consumed as the
     simulation proceeds.

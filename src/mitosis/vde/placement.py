@@ -6,7 +6,7 @@ budget.
 
 THE HONEST CAVEAT, FIRST. Every inter-tier latency this module reasons about
 is EMULATED (configs/netem_profiles.yaml, applied with `tc netem`), because
-CLAUDE.md golden rule 1 pins the project to a single zone where real
+the project is pinned to a single zone where real
 node-to-node latency is ~0.1ms. A genuine continuum differs by three orders
 of magnitude. THREATS_TO_VALIDITY #6 commits to disclosing this rather than
 implying a real multi-region deployment, and docs/METHODOLOGY.md states it

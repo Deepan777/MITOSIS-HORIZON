@@ -1,6 +1,6 @@
-"""Regenerate every figure from raw data. The enforcement side of golden rule 9.
+"""Regenerate every figure from raw data.
 
-Rule 9 says every figure regenerates from its experiment's raw data via that
+Every figure regenerates from its experiment's raw data via that
 experiment's analyze_and_plot.py, with no manual edits. Until now nothing
 checked that: the Makefile's `figures` target listed only e1 and e2, so six
 later experiments could drift without anything noticing -- and `make` does not
@@ -82,10 +82,9 @@ def main() -> int:
     if drifted:
         print(f"{len(drifted)} figure(s) did not match their data: "
               f"{', '.join(drifted)}")
-        print("A figure that does not regenerate from its raw data violates "
-              "golden rule 9.")
+        print("Every figure must regenerate from its raw data.")
     if not failures and not drifted:
-        print("All figures regenerate from raw data (golden rule 9 satisfied).")
+        print("All figures regenerate from raw data.")
     return 1 if (failures or drifted) else 0
 
 

@@ -67,8 +67,8 @@ class PrewarmRecord:
     def warmup_s(self) -> float | None:
         """Wall-clock zeta actually paid on real infrastructure, or None.
 
-        None -- never 0.0 -- while the Pod has not reported Ready. Golden
-        rule 6: an unobserved warm-up is missing data, not a fast one.
+        None -- never 0.0 -- while the Pod has not reported Ready:
+        an unobserved warm-up is missing data, not a fast one.
         """
         return None if self.ready_at is None else self.ready_at - self.created_at
 

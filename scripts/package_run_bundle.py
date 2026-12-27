@@ -3,7 +3,7 @@
 Cloud Shell and to tier nodes, stamping provenance on the way out.
 
 Exists because the run machine is not a git checkout. `git rev-parse` there
-returns empty, and golden rule 7's manifest requirement would silently degrade
+returns empty, and the manifest requirement would silently degrade
 to a blank git_sha -- a provenance gap that looks identical to a successful
 run. Stamping at PACKAGING time, on the machine that does have the repo, is
 the only point where the answer is actually known.

@@ -51,7 +51,7 @@ def sigma_equivalent(metric: SemanticMetric, a: object, b: object, sigma: float)
 @dataclass
 class VerifierStats:
     """Empirically measured false-accept rate alpha for an LLM-judge-style
-    verifier. NEVER assumed — see CLAUDE.md rule 2. Callers must call
+    verifier. NEVER assumed. Callers must call
     `record` on a labelled calibration set before trusting `alpha`.
     """
 

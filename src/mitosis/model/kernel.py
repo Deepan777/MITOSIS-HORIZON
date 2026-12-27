@@ -8,7 +8,7 @@ Two implementations:
     agent behaviour. Also used as the adversarial kernel in Theorem 1's proof.
   - EmpiricalKernel: stub to be fit to real Structural Trace Format data once
     a real trace corpus exists (M0/M2). Left unimplemented on purpose --
-    filling it in with fabricated frequencies would violate CLAUDE.md rule 2.
+    it must never be filled in with fabricated frequencies.
 """
 from __future__ import annotations
 

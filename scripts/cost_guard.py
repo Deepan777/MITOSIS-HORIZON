@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hard budget guard -- CLAUDE.md golden rule 4: run before ANY experiment
+"""Hard budget guard: run before ANY experiment
 that touches GCP. Queries actual month-to-date spend via the Cloud Billing
 API and exits non-zero above 80% of the cap, so a `make` target chained with
 `&&` genuinely stops rather than merely warning.
@@ -10,8 +10,8 @@ Usage:
 CURRENCY: the BigQuery billing export reports `cost` in the BILLING ACCOUNT's
 own currency, not USD. This account is INR-denominated (Rs.5,000 ~ US$57), so
 the cap is given in INR and compared against INR. No exchange rate is applied
-anywhere -- an assumed FX rate is exactly the kind of plausible-looking number
-CLAUDE.md rule 6 forbids. The guard verifies the export's own `currency`
+anywhere -- an assumed FX rate would be a plausible-looking number that
+nobody measured. The guard verifies the export's own `currency`
 column matches --currency and ABORTS on any mismatch rather than converting.
 
 Exit codes: 0 = under 80% of cap, proceed.  1 = at/above 80%, ABORT.
